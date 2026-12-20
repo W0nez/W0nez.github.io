@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" role="img" aria-labelledby="title">
+<title id="title">Иллюстрация монитора Thunderobot</title>
+<defs><linearGradient id="screen" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#111a31"/><stop offset=".55" stop-color="#34204d"/><stop offset="1" stop-color="#101a30"/></linearGradient><linearGradient id="glow" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#a995ff"/><stop offset=".5" stop-color="#ef62b5"/><stop offset="1" stop-color="#47c8ed"/></linearGradient></defs>
+<rect width="1200" height="760" rx="42" fill="#0b0e18"/>
+<rect x="150" y="95" width="900" height="505" rx="28" fill="#202536" stroke="#66708b" stroke-width="10"/>
+<rect x="174" y="119" width="852" height="457" rx="12" fill="url(#screen)"/>
+<path d="M220 420 C390 170 520 520 700 280 S940 180 1000 340" fill="none" stroke="url(#glow)" stroke-width="20" opacity=".85"/>
+<path d="M220 480 C390 230 520 580 700 340 S940 240 1000 400" fill="none" stroke="#7d8bff" stroke-width="7" opacity=".8"/>
+<path d="M600 600v70m-145 24h290l-30-24H485z" fill="#30384b" stroke="#66708b" stroke-width="8" stroke-linejoin="round"/>
+<text x="600" y="315" fill="#f3f0ff" font-family="Arial,sans-serif" font-size="54" text-anchor="middle" letter-spacing="12">THUNDEROBOT</text>
+<text x="600" y="535" fill="#c8c0ff" font-family="Arial,sans-serif" font-size="28" text-anchor="middle">100 Hz · FULL HD</text>
+</svg>
