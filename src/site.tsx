@@ -9,7 +9,7 @@ const base=import.meta.env.BASE_URL;
 const pages:{id:Page;label:string;href:string}[]=[{id:'home',label:'Главная',href:base},{id:'about',label:'Обо мне',href:`${base}about.html`},{id:'setup',label:'Сетап',href:`${base}setup.html`},{id:'projects',label:'Проекты',href:`${base}projects.html`},{id:'activity',label:'Активность',href:`${base}activity.html`},{id:'music',label:'Музыка',href:`${base}music.html`},{id:'wishlist',label:'Wishlist',href:`${base}wishlist.html`},{id:'guestbook',label:'Гостевая книга',href:`${base}guestbook.html`}];
 const path=location.pathname.replace(/\/+$/,'')||'/';const page:Page=pages.find(p=>p.href.replace(/\/+$/,'')===path)?.id||'home';
 function GlassCard({children,className=''}:{children:React.ReactNode;className?:string}){return <LiquidGlassCard tint={0.62} className={`p-6 ${className}`}>{children}</LiquidGlassCard>}
-function GlassButton({children,href}:{children:React.ReactNode;href:string}){return <LiquidGlassButton asChild material="tinted" className="bg-white text-black"><a href={href}>{children}</a></LiquidGlassButton>}
+function GlassButton({children,href}:{children:React.ReactNode;href:string}){return <LiquidGlassButton asChild material="tinted" className="site-white-button bg-white text-black"><a href={href}>{children}</a></LiquidGlassButton>}
 function Layout({children}:{children:React.ReactNode}){
  const [menuOpen,setMenuOpen]=useState(false);
  const [liteMode,setLiteMode]=useState(()=>{try{return localStorage.getItem('w0nez-lite-mode')==='true'}catch{return false}});
