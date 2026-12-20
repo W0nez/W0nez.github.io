@@ -168,3 +168,27 @@ html.lite-mode .site-menu-panel{background:#050505;box-shadow:none}
   -webkit-text-fill-color:#000!important;
 }
 .actions a{background:#fff!important;border-color:#fff!important}
+
+
+/* Shared Liquid Glass button: force readable black text on every page and state */
+.site-white-button,
+.site-white-button:hover,
+.site-white-button:focus,
+.site-white-button:focus-visible,
+.site-white-button:active,
+.site-white-button *,
+.site-white-button *:hover,
+.site-white-button *:focus,
+.site-white-button *:active{
+  color:#000!important;
+  -webkit-text-fill-color:#000!important;
+}
+.site-white-button a,
+.site-white-button a:link,
+.site-white-button a:visited,
+.site-white-button a:hover,
+.site-white-button a:focus,
+.site-white-button a:active{
+  color:#000!important;
+  -webkit-text-fill-color:#000!important;
+}
