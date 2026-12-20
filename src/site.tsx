@@ -9,9 +9,41 @@ const pages:{id:Page;label:string;href:string}[]=[{id:'home',label:'Главна
 const path=location.pathname.replace(/\/+$/,'')||'/';const page:Page=pages.find(p=>p.href.replace(/\/+$/,'')===path)?.id||'home';
 function GlassCard({children,className=''}:{children:React.ReactNode;className?:string}){return <LiquidGlassCard tint={0.62} className={`p-6 ${className}`}>{children}</LiquidGlassCard>}
 function GlassButton({children,href}:{children:React.ReactNode;href:string}){return <LiquidGlassButton asChild material="tinted" className="bg-[#a995ff] text-[#100d1c]"><a href={href}>{children}</a></LiquidGlassButton>}
-function Layout({children}:{children:React.ReactNode}){return <><ThreeBackground/><header className="topbar"><a className="brand" href={base}>W0nez<span>.</span></a><nav>{pages.map(p=><a className={p.id===page?'active':''} href={p.href} key={p.id}>{p.label}</a>)}</nav></header><main>{children}</main></>}
+function Layout({children}:{children:React.ReactNode}){
+ const [menuOpen,setMenuOpen]=useState(false);
+ const [liteMode,setLiteMode]=useState(false);
+ useEffect(()=>{try{setLiteMode(localStorage.getItem('w0nez-lite-mode')==='true')}catch{}},[]);
+ useEffect(()=>{document.documentElement.classList.toggle('lite-mode',liteMode);try{localStorage.setItem('w0nez-lite-mode',String(liteMode))}catch{}},[liteMode]);
+ useEffect(()=>{const closeOnEscape=(event:KeyboardEvent)=>{if(event.key==='Escape')setMenuOpen(false)};window.addEventListener('keydown',closeOnEscape);return()=>window.removeEventListener('keydown',closeOnEscape)},[]);
+ return <>{!liteMode&&<ThreeBackground/>}<header className="topbar">
+  <a className="brand" href={base}>W0nez<span>.</span></a>
+  <div className="header-controls">
+   <button type="button" className={`menu-toggle${menuOpen?' is-open':''}`} aria-label={menuOpen?'Закрыть меню':'Открыть меню'} aria-expanded={menuOpen} aria-controls="site-menu" onClick={()=>setMenuOpen(v=>!v)}><span/><span/><span/></button>
+   {menuOpen&&<div className="site-menu" id="site-menu"><p className="menu-heading">НАВИГАЦИЯ</p>
+    <nav aria-label="Основная навигация">{pages.map(p=><a className={p.id===page?'active':''} href={p.href} key={p.id} onClick={()=>setMenuOpen(false)}>{p.label}<span>↗</span></a>)}</nav>
+    <div className="menu-divider"/><button type="button" className="lite-mode-toggle" role="switch" aria-checked={liteMode} onClick={()=>setLiteMode(v=>!v)}><span><strong>Лёгкая версия</strong><small>Без 3D и тяжёлых эффектов</small></span><span className={`mode-switch${liteMode?' enabled':''}`} aria-hidden="true"><i/></span></button>
+   </div>}
+  </div></header><main>{children}</main></>;
+}
 function Heading({title,subtitle}:{title:string;subtitle:string}){return <div className="page-heading"><p className="eyebrow">W0NEZ / PERSONAL</p><h1>{title}</h1><p>{subtitle}</p></div>}
-function Home(){return <><div className="hero"><p className="eyebrow">PERSONAL SPACE / 2026</p><h1>Привет, я <span>W0nez</span></h1><p className="lead">Программирование, игры и технологии</p><div className="actions"><GlassButton href={`${base}about.html`}>Обо мне ↗</GlassButton><GlassButton href={`${base}projects.html`}>Мои проекты ↗</GlassButton></div></div><div className="grid"><GlassCard><p className="eyebrow">GITHUB</p><h2>Разработка</h2><p>Мои проекты и эксперименты с технологиями</p><GlassButton href={`${base}projects.html`}>Открыть проекты</GlassButton></GlassCard><GlassCard><p className="eyebrow">ACTIVITY</p><h2>Активность</h2><p>Steam и GitHub в одном месте</p><GlassButton href={`${base}activity.html`}>Посмотреть</GlassButton></GlassCard></div></>}
+const socialLinks=[
+ {name:'GitHub',detail:'Проекты и исходный код',url:'https://github.com/W0nez',symbol:'GH'},
+ {name:'Steam',detail:'Игровой профиль',url:'https://steamcommunity.com/id/Wonex2249/',symbol:'S'},
+ {name:'Steam — добавить в друзья',detail:'Ссылка-приглашение',url:'https://s.team/p/hrfq-gwkj/dnjtfvfb',symbol:'+'},
+ {name:'Telegram',detail:'Личный профиль · @wonexzxc',url:'https://t.me/wonexzxc',symbol:'TG'},
+ {name:'Telegram-канал',detail:'Публикации и обновления',url:'https://t.me/wonexzxcc',symbol:'↗'},
+ {name:'Анонимные сообщения',detail:'Оставить сообщение',url:'http://t.me/anonaskbot?start=slphr',symbol:'?'},
+ {name:'YouTube',detail:'Мой канал',url:'https://youtube.com/@wonex01?si=tjqs83eHzGM-ov3g',symbol:'▶'},
+ {name:'Twitch',detail:'Стриминговый профиль',url:'https://twitch.tv/wonex_xd',symbol:'TW'},
+ {name:'TikTok',detail:'Короткие видео',url:'https://www.tiktok.com/@this_is_wonex?_r=1&_t=ZP-93cRDpGU1Ve',symbol:'TT'},
+ {name:'Discord',detail:'Сервер сообщества',url:'https://discord.gg/urgjBdF8',symbol:'D'},
+ {name:'Blinkmap',detail:'Моя карта',url:'https://blinkmap.com/s/i588793720',symbol:'◎'},
+ {name:'Яндекс Музыка',detail:'Любимый трек — KYLÖM',url:'https://music.yandex.ru/album/45470385/track/159629321',symbol:'♫'}
+];
+function Home(){return <><div className="hero"><p className="eyebrow">PERSONAL SPACE / 2026</p><h1>Привет, я <span>W0nez</span></h1><p className="lead">Программирование, игры и технологии</p><div className="actions"><GlassButton href={`${base}about.html`}>Обо мне ↗</GlassButton><GlassButton href={`${base}projects.html`}>Мои проекты ↗</GlassButton></div></div>
+ <section className="social-section" aria-labelledby="social-heading"><div className="social-section-heading"><div><p className="eyebrow">FIND ME ONLINE</p><h2 id="social-heading">Мои ссылки</h2></div><p>Все мои профили и площадки в одном месте.</p></div>
+  <div className="social-links-grid">{socialLinks.map(link=><a className="social-link-card" href={link.url} target="_blank" rel="noopener noreferrer" key={link.name}><span className="social-link-symbol" aria-hidden="true">{link.symbol}</span><span className="social-link-copy"><strong>{link.name}</strong><small>{link.detail}</small></span><span className="social-link-arrow" aria-hidden="true">↗</span></a>)}</div>
+ </section><div className="grid home-feature-grid"><GlassCard><p className="eyebrow">GITHUB</p><h2>Разработка</h2><p>Мои проекты и эксперименты с технологиями</p><GlassButton href={`${base}projects.html`}>Открыть проекты</GlassButton></GlassCard><GlassCard><p className="eyebrow">ACTIVITY</p><h2>Активность</h2><p>Steam и GitHub в одном месте</p><GlassButton href={`${base}activity.html`}>Посмотреть</GlassButton></GlassCard></div></>}
 function About(){const [d,s]=useState<any>(null),[p,sp]=useState<any>(null);useEffect(()=>{Promise.all([fetch(`${base}data/about.json`).then(r=>r.json()),fetch(`${base}data/profile.json`).then(r=>r.json())]).then(([a,b])=>{s(a);sp(b)}).catch(()=>{});},[]);return <><Heading title="Обо мне" subtitle="Немного информации и интересов"/><GlassCard><h2>{p?.name||'W0nez'} · {p?.nickname||'W0nez'}</h2><p>{p?.bio}</p><div className="tags">{d?.interests?.map((x:string)=><span key={x}>{x}</span>)}</div><p>Учёба: {d?.studying}</p><p>Игры: {d?.games?.join(', ')}</p><p>Музыка: {d?.music_genres?.join(', ')}</p></GlassCard></>}
 function Setup(){const [items,s]=useState<any[]>([]);useEffect(()=>{fetch(`${base}data/setup.json`).then(r=>{if(!r.ok)throw Error('setup.json unavailable');return r.json();}).then(s).catch(()=>{});},[]);const cards=(group:string)=><div className="grid">{items.filter(x=>x.group===group).map(x=><GlassCard key={x.name}>{x.image&&<img className="device" src={x.image} alt={x.name} loading="lazy" referrerPolicy="no-referrer" onError={e=>{const img=e.currentTarget;const fallback=x.imageFallback?`${base}${x.imageFallback}`:'';if(fallback&&img.src!==new URL(fallback,location.href).href)img.src=fallback;else img.style.display='none';}}/>}<p className="eyebrow">{x.category}</p><h2>{x.name}</h2><p>{x.description}</p></GlassCard>)}</div>;return <><Heading title="Сетап" subtitle="Устройства и комплектующие"/><h2>Периферия</h2>{cards('Периферия')}<h2 className="section-title">Комплектующие</h2>{cards('Комплектующие')}</>}
 function Projects(){const [repos,s]=useState<any[]>([]),[error,se]=useState('');useEffect(()=>{fetch('https://api.github.com/users/W0nez/repos?type=owner&sort=updated&per_page=100').then(r=>{if(!r.ok)throw Error();return r.json()}).then(s).catch(()=>se('Не удалось загрузить репозитории GitHub'));},[]);return <><Heading title="Проекты" subtitle="Публичные репозитории GitHub"/>{error&&<p>{error}</p>}<div className="grid">{repos.map(r=><GlassCard key={r.id}><p className="eyebrow">{r.language||'REPOSITORY'}</p><h2>{r.name}</h2><p>{r.description||'Описание пока не добавлено'}</p><a className="inline-link" href={r.html_url} target="_blank" rel="noreferrer">Открыть на GitHub ↗</a></GlassCard>)}</div></>}
