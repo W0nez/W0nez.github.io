@@ -1,12 +1,18 @@
 name: Update Steam activity
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/update-steam.yml'
+      - 'scripts/update_steam.py'
   schedule:
     - cron: '*/15 * * * *'
   workflow_dispatch:
 
 permissions:
   contents: write
+  actions: write
 
 jobs:
   update-steam:
@@ -26,13 +32,22 @@ jobs:
         run: python scripts/update_steam.py
 
       - name: Commit updated data
+        id: commit
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add public/data/steam.json
           if git diff --cached --quiet; then
             echo "Steam data has not changed"
+            echo "changed=false" >> "$GITHUB_OUTPUT"
           else
             git commit -m "chore: update Steam activity"
             git push
+            echo "changed=true" >> "$GITHUB_OUTPUT"
           fi
+
+      - name: Trigger site deployment
+        if: steps.commit.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run deploy.yml --ref main
