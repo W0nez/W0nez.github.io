@@ -2,6 +2,7 @@ import React,{useEffect,useState} from 'react';
 import { GlassButton as LiquidGlassButton, GlassCard as LiquidGlassCard } from '@/components/liquid-glass';
 import { ThreeBackground } from '@/components/ThreeBackground';
 import { supabase, supabaseConfigured } from '@/lib/supabase';
+import * as tus from 'tus-js-client';
 type Page='home'|'about'|'setup'|'projects'|'activity'|'music'|'wishlist'|'guestbook';
 const base=import.meta.env.BASE_URL;
 const pages:{id:Page;label:string;href:string}[]=[{id:'home',label:'Главная',href:base},{id:'about',label:'Обо мне',href:`${base}about.html`},{id:'setup',label:'Сетап',href:`${base}setup.html`},{id:'projects',label:'Проекты',href:`${base}projects.html`},{id:'activity',label:'Активность',href:`${base}activity.html`},{id:'music',label:'Музыка',href:`${base}music.html`},{id:'wishlist',label:'Wishlist',href:`${base}wishlist.html`},{id:'guestbook',label:'Гостевая книга',href:`${base}guestbook.html`}];
@@ -15,7 +16,84 @@ function About(){const [d,s]=useState<any>(null),[p,sp]=useState<any>(null);useE
 function Setup(){const [items,s]=useState<any[]>([]);useEffect(()=>{fetch(`${base}data/setup.json`).then(r=>r.json()).then(s).catch(()=>{});},[]);const cards=(group:string)=><div className="grid">{items.filter(x=>x.group===group).map(x=><GlassCard key={x.name}>{x.image&&<img className="device" src={x.image} alt={x.name}/>}<p className="eyebrow">{x.category}</p><h2>{x.name}</h2><p>{x.description}</p></GlassCard>)}</div>;return <><Heading title="Сетап" subtitle="Устройства и комплектующие"/><h2>Периферия</h2>{cards('Периферия')}<h2 className="section-title">Комплектующие</h2>{cards('Комплектующие')}</>}
 function Projects(){const [repos,s]=useState<any[]>([]),[error,se]=useState('');useEffect(()=>{fetch('https://api.github.com/users/W0nez/repos?type=owner&sort=updated&per_page=100').then(r=>{if(!r.ok)throw Error();return r.json()}).then(s).catch(()=>se('Не удалось загрузить репозитории GitHub'));},[]);return <><Heading title="Проекты" subtitle="Публичные репозитории GitHub"/>{error&&<p>{error}</p>}<div className="grid">{repos.map(r=><GlassCard key={r.id}><p className="eyebrow">{r.language||'REPOSITORY'}</p><h2>{r.name}</h2><p>{r.description||'Описание пока не добавлено'}</p><a className="inline-link" href={r.html_url} target="_blank" rel="noreferrer">Открыть на GitHub ↗</a></GlassCard>)}</div></>}
 function Activity(){const [steam,s]=useState<any>(null),[events,se]=useState<any[]>([]);useEffect(()=>{const u=()=>{fetch(`${base}data/steam.json`).then(r=>r.json()).then(s).catch(()=>{});fetch('https://api.github.com/users/W0nez/events/public?per_page=10').then(r=>r.json()).then(se).catch(()=>{});};u();const id=setInterval(u,300000);return()=>clearInterval(id)},[]);return <><Heading title="Активность" subtitle="Сначала Steam, затем GitHub"/><h2>Steam</h2><GlassCard><h3>{steam?.personaname||'Wonex2249'}</h3><p>{steam?.status||'Ожидает обновления'}</p>{steam?.current_game&&<p>Сейчас играет: {steam.current_game}</p>}<a className="inline-link" href="https://steamcommunity.com/id/Wonex2249/" target="_blank" rel="noreferrer">Профиль Steam ↗</a></GlassCard><h2 className="section-title">GitHub</h2><div className="stack">{events.map(e=><GlassCard key={e.id}><p className="eyebrow">{new Date(e.created_at).toLocaleString('ru-RU')}</p><b>{e.type}</b><p>{e.repo?.name}</p></GlassCard>)}</div></>}
-function Music(){return <><Heading title="Музыка" subtitle="Трек, который часто слушаю"/><GlassCard className="music-card music-player-card"><div className="music-track-heading"><div><p className="eyebrow">FAVOURITE TRACK</p><h2>Автодром</h2><p>mzlff</p></div><GlassButton href="https://music.yandex.ru/album/38179605/track/142814947?utm_medium=copy_link&ref_id=bce57da7-5bb2-40d8-adf7-c8e0fb965291">Открыть в Яндекс Музыке ↗</GlassButton></div><div className="music-embed"><iframe title="Автодром — mzlff, плеер Яндекс Музыки" src="https://music.yandex.ru/iframe/#track/142814947/38179605/black/" width="100%" height="180" frameBorder="0" allow="clipboard-write; autoplay" loading="lazy"/><p className="music-fallback">Если плеер не загрузился, <a className="inline-link" href="https://music.yandex.ru/album/38179605/track/142814947" target="_blank" rel="noreferrer">открой трек в Яндекс Музыке ↗</a></p></div></GlassCard></>}
+function Music(){
+ const [isAdmin,setIsAdmin]=useState(false);
+ const [checkingAdmin,setCheckingAdmin]=useState(true);
+ const [uploading,setUploading]=useState(false);
+ const [progress,setProgress]=useState(0);
+ const [uploadNotice,setUploadNotice]=useState('');
+ const [uploadError,setUploadError]=useState(false);
+ const [trackVersion,setTrackVersion]=useState(0);
+ const [trackFailed,setTrackFailed]=useState(false);
+ useEffect(()=>{
+  if(!supabase){setCheckingAdmin(false);return;}
+  let active=true;
+  const checkAdmin=async(session:any)=>{
+   if(!session){if(active){setIsAdmin(false);setCheckingAdmin(false);}return;}
+   const {data,error}=await supabase.from('guestbook_admins').select('user_id').eq('user_id',session.user.id).maybeSingle();
+   if(active){setIsAdmin(!error&&!!data);setCheckingAdmin(false);}
+  };
+  void supabase.auth.getSession().then(({data})=>checkAdmin(data.session));
+  const {data:{subscription}}=supabase.auth.onAuthStateChange((_event,session)=>{void Promise.resolve().then(()=>checkAdmin(session));});
+  return()=>{active=false;subscription.unsubscribe();};
+ },[]);
+ const trackUrl=supabase?.storage.from('music').getPublicUrl('KYLÖM.mp3').data.publicUrl||'';
+ const uploadTrack=async(e:React.ChangeEvent<HTMLInputElement>)=>{
+  const file=e.target.files?.[0];
+  e.target.value='';
+  if(!file)return;
+  if(!file.name.toLowerCase().endsWith('.mp3')&&file.type!=='audio/mpeg'){
+   setUploadError(true);setUploadNotice('Выбери MP3-файл.');return;
+  }
+  if(file.size>50*1024*1024){
+   setUploadError(true);setUploadNotice('Размер файла не должен превышать 50 МБ.');return;
+  }
+  if(!supabase){setUploadError(true);setUploadNotice('Supabase не настроен.');return;}
+  const {data:{session}}=await supabase.auth.getSession();
+  if(!session){setUploadError(true);setUploadNotice('Сначала войди в аккаунт администратора через гостевую книгу.');return;}
+  setUploading(true);setProgress(0);setUploadError(false);setUploadNotice('Подготовка загрузки…');
+  const upload=new tus.Upload(file,{
+   endpoint:'https://tmshmpbsqcaocnpctziw.storage.supabase.co/storage/v1/upload/resumable',
+   retryDelays:[0,3000,5000,10000,20000],
+   headers:{authorization:'Bearer '+session.access_token,apikey:import.meta.env.VITE_SUPABASE_ANON_KEY,'x-upsert':'true'},
+   uploadDataDuringCreation:true,
+   removeFingerprintOnSuccess:true,
+   metadata:{bucketName:'music',objectName:'KYLÖM.mp3',contentType:'audio/mpeg',cacheControl:'3600'},
+   chunkSize:6*1024*1024,
+   onError:(error)=>{setUploading(false);setUploadError(true);setUploadNotice('Ошибка загрузки: '+error.message);},
+   onProgress:(bytesUploaded,bytesTotal)=>{setProgress(Math.round(bytesUploaded/bytesTotal*100));setUploadNotice('Загрузка файла…');},
+   onSuccess:()=>{setUploading(false);setProgress(100);setTrackVersion(Date.now());setTrackFailed(false);setUploadError(false);setUploadNotice('Трек успешно загружен в Supabase Storage.');}
+  });
+  try{
+   const previousUploads=await upload.findPreviousUploads();
+   if(previousUploads.length)upload.resumeFromPreviousUpload(previousUploads[0]);
+   upload.start();
+  }catch(error){
+   setUploading(false);setUploadError(true);setUploadNotice('Не удалось начать загрузку: '+(error instanceof Error?error.message:'неизвестная ошибка'));
+  }
+ };
+ return <><Heading title="Музыка" subtitle="Трек, который часто слушаю"/>
+  <GlassCard className="music-card music-player-card">
+   <div className="music-track-heading">
+    <div><p className="eyebrow">FAVOURITE TRACK</p><h2>KYLÖM</h2><p>CMH, маломира</p></div>
+    <GlassButton href="https://music.yandex.ru/album/45470385/track/159629321">Открыть в Яндекс Музыке ↗</GlassButton>
+   </div>
+   <div className="music-audio-player">
+    {trackUrl&&<audio key={trackVersion} controls preload="metadata" src={trackUrl+'?v='+trackVersion} onError={()=>setTrackFailed(true)} onCanPlay={()=>setTrackFailed(false)}/>}
+    {trackFailed&&<p className="music-fallback">Аудиофайл пока недоступен. Проверь, создан ли bucket music и загружен ли в него файл KYLÖM.mp3.</p>}
+    {!trackUrl&&<p className="music-fallback">Для воспроизведения требуется настроить Supabase.</p>}
+   </div>
+   <div className="music-upload-area">
+    <div><p className="eyebrow">ADMIN UPLOAD</p><h3>Управление аудиофайлом</h3></div>
+    {checkingAdmin?<p className="music-fallback">Проверяем права администратора…</p>:isAdmin?
+     <label className="music-upload-button">{uploading?'Загрузка…':'Загрузить или заменить MP3'}<input type="file" accept=".mp3,audio/mpeg" onChange={uploadTrack} disabled={uploading}/></label>:
+     <p className="music-fallback">Загрузка доступна только администраторам. <a className="inline-link" href={base+'guestbook.html'}>Войди через панель администратора в гостевой книге</a>, затем вернись сюда.</p>}
+    {uploading&&<div className="music-upload-progress" role="progressbar" aria-valuenow={progress} aria-valuemin={0} aria-valuemax={100}><span style={{width:progress+'%'}}/></div>}
+    {uploadNotice&&<p className={uploadError?'guest-status error':'guest-status'} role="status">{uploadNotice}</p>}
+   </div>
+  </GlassCard>
+ </>;
+}
 function Wishlist(){const [items,s]=useState<any[]>([]);useEffect(()=>{fetch(`${base}data/wishlist.json`).then(r=>r.json()).then(s).catch(()=>{});},[]);return <><Heading title="Wishlist" subtitle="То, что хотелось бы приобрести"/><div className="grid">{items.map(x=><GlassCard key={x.name}><p className="eyebrow">{x.priority}</p><h2>{x.name}</h2><p>{x.description}</p><p>{x.price}</p><a className="inline-link" href={x.url} target="_blank" rel="noreferrer">Посмотреть ↗</a></GlassCard>)}</div></>}
 type GuestMessage={id:string;name:string;message:string;created_at:string};
 function Guestbook(){
