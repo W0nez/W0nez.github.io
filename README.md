@@ -20,11 +20,20 @@ npx shadcn@4.24.1 add https://liquidglass.onemorethink.dev/r/liquid-glass.json
 ```
 В приложении используются оригинальные `GlassButton` и `GlassCard` из `@/components/liquid-glass`. GitHub Actions устанавливает их из официального реестра перед сборкой. Для локальной разработки выполни команду установки выше. Исходники библиотеки не изменяй.
 
-## Сохранено
-`data/*.json`, SQL Supabase, Steam updater, workflow GitHub Actions, Supabase config и прежний JS гостевой книги сохранены. Steam updater направлен на `public/data/steam.json`, откуда Vite публикует данные.
+## Гостевая книга Supabase
+1. В Supabase открой SQL Editor и выполни `supabase/guestbook.sql`.
+2. В GitHub открой Settings → Secrets and variables → Actions → Variables → New repository variable.
+3. Создай переменную `SUPABASE_PUBLISHABLE_KEY` и вставь туда публичный Publishable key из Supabase → Project Settings → API Keys. Допустим также legacy `anon` key. Не используй `service_role` или Secret key.
+4. В Supabase → Authentication → Users создай пользователя администратора.
+5. В SQL Editor выдай ему права, заменив email на адрес созданного пользователя:
+   ```sql
+   insert into public.guestbook_admins (user_id)
+   select id from auth.users where email = 'admin@example.com'
+   on conflict (user_id) do nothing;
+   ```
+6. После добавления переменной запусти GitHub Actions → Build and deploy React site → Run workflow. Ключ встраивается в клиентскую сборку и является публичным; безопасность удаления обеспечивает RLS, а не сокрытие ключа.
 
-## Незавершённые части миграции
-- Гостевая книга пока заглушка; React-форма и авторизация администратора ещё не перенесены.
-- Steam workflow сохранён, но после переноса нужно проверить, что он пишет JSON в `public/data/steam.json` (сейчас исходный updater ожидает прежнюю структуру `data/steam.json`).
-- Перед публикацией настроить GitHub Pages на публикацию `dist/` через Actions.
-- Установить оригинальные Liquid Glass компоненты и заменить временные оболочки.
+Для гостевой книги используется таблица `guestbook_messages` и `guestbook_admins` с политиками из `supabase/guestbook.sql`. Форма поддерживает публикацию, обновление списка, вход/выход администратора и удаление сообщений только для аккаунтов из `guestbook_admins`.
+
+## Сохранено
+`data/*.json`, SQL Supabase, Steam updater и workflow GitHub Actions сохранены. Старые JS-файлы гостевой книги оставлены в репозитории как историческая версия; React-страница использует `src/lib/supabase.ts`.
