@@ -10,18 +10,10 @@
     {
       "appid": 570,
       "name": "Dota 2",
-      "playtime_2weeks": 1307,
+      "playtime_2weeks": 1283,
       "playtime_forever": 67910,
       "icon": "https://media.steampowered.com/steamcommunity/public/images/apps/570/48eb825bb93787945065b460bdc109e395384ebf.jpg",
       "url": "https://store.steampowered.com/app/570/"
-    },
-    {
-      "appid": 284160,
-      "name": "BeamNG.drive",
-      "playtime_2weeks": 116,
-      "playtime_forever": 684,
-      "icon": "https://media.steampowered.com/steamcommunity/public/images/apps/284160/34f8997c32b2f463caf2014aab4a95109a896ecc.jpg",
-      "url": "https://store.steampowered.com/app/284160/"
     },
     {
       "appid": 1144200,
@@ -30,6 +22,14 @@
       "playtime_forever": 1802,
       "icon": "https://media.steampowered.com/steamcommunity/public/images/apps/1144200/2ff04d6677a45dd95f0add718d646185539a82d8.jpg",
       "url": "https://store.steampowered.com/app/1144200/"
+    },
+    {
+      "appid": 284160,
+      "name": "BeamNG.drive",
+      "playtime_2weeks": 90,
+      "playtime_forever": 684,
+      "icon": "https://media.steampowered.com/steamcommunity/public/images/apps/284160/34f8997c32b2f463caf2014aab4a95109a896ecc.jpg",
+      "url": "https://store.steampowered.com/app/284160/"
     },
     {
       "appid": 2027330,
@@ -64,22 +64,6 @@
       "url": "https://store.steampowered.com/app/431960/"
     },
     {
-      "appid": 414700,
-      "name": "Outlast 2",
-      "playtime_2weeks": 16,
-      "playtime_forever": 16,
-      "icon": "https://media.steampowered.com/steamcommunity/public/images/apps/414700/f336155a1714d0d413dea897f63ef19ee1f7cf21.jpg",
-      "url": "https://store.steampowered.com/app/414700/"
-    },
-    {
-      "appid": 238320,
-      "name": "Outlast",
-      "playtime_2weeks": 3,
-      "playtime_forever": 139,
-      "icon": "https://media.steampowered.com/steamcommunity/public/images/apps/238320/46bd3df92d4693d3b2af113bf8f31c2cbdadb20a.jpg",
-      "url": "https://store.steampowered.com/app/238320/"
-    },
-    {
       "appid": 271590,
       "name": "Grand Theft Auto V Legacy",
       "playtime_2weeks": 1,
@@ -88,6 +72,6 @@
       "url": "https://store.steampowered.com/app/271590/"
     }
   ],
-  "updated_at": "2026-12-20T16:21:55.772515+00:00",
+  "updated_at": "2026-12-20T20:14:26.928697+00:00",
   "error": null
 }
