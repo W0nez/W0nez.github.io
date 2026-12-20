@@ -37,7 +37,7 @@ function Music(){
   const {data:{subscription}}=supabase.auth.onAuthStateChange((_event,session)=>{void Promise.resolve().then(()=>checkAdmin(session));});
   return()=>{active=false;subscription.unsubscribe();};
  },[]);
- const trackUrl=supabase?.storage.from('music').getPublicUrl('KYLÖM.mp3').data.publicUrl||'';
+ const trackUrl=supabase?.storage.from('music').getPublicUrl('kylom.mp3').data.publicUrl||'';
  const uploadTrack=async(e:React.ChangeEvent<HTMLInputElement>)=>{
   const file=e.target.files?.[0];
   e.target.value='';
@@ -58,7 +58,7 @@ function Music(){
    headers:{authorization:'Bearer '+session.access_token,apikey:import.meta.env.VITE_SUPABASE_ANON_KEY,'x-upsert':'true'},
    uploadDataDuringCreation:true,
    removeFingerprintOnSuccess:true,
-   metadata:{bucketName:'music',objectName:'KYLÖM.mp3',contentType:'audio/mpeg',cacheControl:'3600'},
+   metadata:{bucketName:'music',objectName:'kylom.mp3',contentType:'audio/mpeg',cacheControl:'3600'},
    chunkSize:6*1024*1024,
    onError:(error)=>{setUploading(false);setUploadError(true);setUploadNotice('Ошибка загрузки: '+error.message);},
    onProgress:(bytesUploaded,bytesTotal)=>{setProgress(Math.round(bytesUploaded/bytesTotal*100));setUploadNotice('Загрузка файла…');},
@@ -80,7 +80,7 @@ function Music(){
    </div>
    <div className="music-audio-player">
     {trackUrl&&<audio key={trackVersion} controls preload="metadata" src={trackUrl+'?v='+trackVersion} onError={()=>setTrackFailed(true)} onCanPlay={()=>setTrackFailed(false)}/>}
-    {trackFailed&&<p className="music-fallback">Аудиофайл пока недоступен. Проверь, создан ли bucket music и загружен ли в него файл KYLÖM.mp3.</p>}
+    {trackFailed&&<p className="music-fallback">Аудиофайл пока недоступен. Проверь, создан ли bucket music и загружен ли в него файл kylom.mp3.</p>}
     {!trackUrl&&<p className="music-fallback">Для воспроизведения требуется настроить Supabase.</p>}
    </div>
    <div className="music-upload-area">
