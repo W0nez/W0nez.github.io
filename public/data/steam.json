@@ -10,7 +10,7 @@
     {
       "appid": 570,
       "name": "Dota 2",
-      "playtime_2weeks": 1343,
+      "playtime_2weeks": 1307,
       "playtime_forever": 67910,
       "icon": "https://media.steampowered.com/steamcommunity/public/images/apps/570/48eb825bb93787945065b460bdc109e395384ebf.jpg",
       "url": "https://store.steampowered.com/app/570/"
@@ -88,6 +88,6 @@
       "url": "https://store.steampowered.com/app/271590/"
     }
   ],
-  "updated_at": "2026-12-20T14:27:39.897516+00:00",
+  "updated_at": "2026-12-20T16:21:55.772515+00:00",
   "error": null
 }
