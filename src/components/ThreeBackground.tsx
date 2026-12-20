@@ -29,7 +29,7 @@ export function ThreeBackground() {
     scene.add(group)
 
     const material = new THREE.MeshPhysicalMaterial({
-      color: 0x9b85ff,
+      color: 0xffffff,
       metalness: 0.42,
       roughness: 0.22,
       transparent: true,
@@ -53,11 +53,11 @@ export function ThreeBackground() {
       return mesh
     })
 
-    scene.add(new THREE.AmbientLight(0x9b85ff, 1.4))
-    const key = new THREE.PointLight(0x829bff, 18, 30)
+    scene.add(new THREE.AmbientLight(0xffffff, 1.4))
+    const key = new THREE.PointLight(0xffffff, 18, 30)
     key.position.set(4, 5, 8)
     scene.add(key)
-    const violet = new THREE.PointLight(0xb56cff, 12, 24)
+    const violet = new THREE.PointLight(0xffffff, 12, 24)
     violet.position.set(-5, -3, 5)
     scene.add(violet)
 
