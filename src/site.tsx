@@ -1,6 +1,7 @@
 import React,{useEffect,useState} from 'react';
 import { GlassButton as LiquidGlassButton, GlassCard as LiquidGlassCard } from '@/components/liquid-glass';
 import { ThreeBackground } from '@/components/ThreeBackground';
+import { supabase, supabaseConfigured } from '@/lib/supabase';
 type Page='home'|'about'|'setup'|'projects'|'activity'|'music'|'wishlist'|'guestbook';
 const base=import.meta.env.BASE_URL;
 const pages:{id:Page;label:string;href:string}[]=[{id:'home',label:'Главная',href:base},{id:'about',label:'Обо мне',href:`${base}about.html`},{id:'setup',label:'Сетап',href:`${base}setup.html`},{id:'projects',label:'Проекты',href:`${base}projects.html`},{id:'activity',label:'Активность',href:`${base}activity.html`},{id:'music',label:'Музыка',href:`${base}music.html`},{id:'wishlist',label:'Wishlist',href:`${base}wishlist.html`},{id:'guestbook',label:'Гостевая книга',href:`${base}guestbook.html`}];
@@ -16,5 +17,101 @@ function Projects(){const [repos,s]=useState<any[]>([]),[error,se]=useState('');
 function Activity(){const [steam,s]=useState<any>(null),[events,se]=useState<any[]>([]);useEffect(()=>{const u=()=>{fetch(`${base}data/steam.json`).then(r=>r.json()).then(s).catch(()=>{});fetch('https://api.github.com/users/W0nez/events/public?per_page=10').then(r=>r.json()).then(se).catch(()=>{});};u();const id=setInterval(u,300000);return()=>clearInterval(id)},[]);return <><Heading title="Активность" subtitle="Сначала Steam, затем GitHub"/><h2>Steam</h2><GlassCard><h3>{steam?.personaname||'Wonex2249'}</h3><p>{steam?.status||'Ожидает обновления'}</p>{steam?.current_game&&<p>Сейчас играет: {steam.current_game}</p>}<a className="inline-link" href="https://steamcommunity.com/id/Wonex2249/" target="_blank" rel="noreferrer">Профиль Steam ↗</a></GlassCard><h2 className="section-title">GitHub</h2><div className="stack">{events.map(e=><GlassCard key={e.id}><p className="eyebrow">{new Date(e.created_at).toLocaleString('ru-RU')}</p><b>{e.type}</b><p>{e.repo?.name}</p></GlassCard>)}</div></>}
 function Music(){return <><Heading title="Музыка" subtitle="Трек, который часто слушаю"/><GlassCard className="music-card"><div className="cover">mzlff</div><div><p className="eyebrow">FAVOURITE TRACK</p><h2>Автодром</h2><p>mzlff</p><GlassButton href="https://music.yandex.ru/album/38179605/track/142814947?utm_medium=copy_link&ref_id=bce57da7-5bb2-40d8-adf7-c8e0fb965291">Открыть в Яндекс Музыке ↗</GlassButton></div></GlassCard></>}
 function Wishlist(){const [items,s]=useState<any[]>([]);useEffect(()=>{fetch(`${base}data/wishlist.json`).then(r=>r.json()).then(s).catch(()=>{});},[]);return <><Heading title="Wishlist" subtitle="То, что хотелось бы приобрести"/><div className="grid">{items.map(x=><GlassCard key={x.name}><p className="eyebrow">{x.priority}</p><h2>{x.name}</h2><p>{x.description}</p><p>{x.price}</p><a className="inline-link" href={x.url} target="_blank" rel="noreferrer">Посмотреть ↗</a></GlassCard>)}</div></>}
-function Guestbook(){return <><Heading title="Гостевая книга" subtitle="Оставь сообщение"/><GlassCard><p>Интерфейс Supabase будет перенесён следующим этапом без изменения базы данных и RLS.</p><a className="inline-link" href="https://supabase.com/dashboard">Supabase Dashboard ↗</a></GlassCard></>}
+type GuestMessage={id:string;name:string;message:string;created_at:string};
+function Guestbook(){
+ const [messages,setMessages]=useState<GuestMessage[]>([]);
+ const [loading,setLoading]=useState(true);
+ const [sending,setSending]=useState(false);
+ const [name,setName]=useState('');
+ const [message,setMessage]=useState('');
+ const [notice,setNotice]=useState('');
+ const [noticeError,setNoticeError]=useState(false);
+ const [adminOpen,setAdminOpen]=useState(false);
+ const [email,setEmail]=useState('');
+ const [password,setPassword]=useState('');
+ const [adminBusy,setAdminBusy]=useState(false);
+ const [hasSession,setHasSession]=useState(false);
+ const [isAdmin,setIsAdmin]=useState(false);
+ const [adminNotice,setAdminNotice]=useState('');
+ const [adminNoticeError,setAdminNoticeError]=useState(false);
+ const tell=(text:string,error=false)=>{setNotice(text);setNoticeError(error)};
+ const tellAdmin=(text:string,error=false)=>{setAdminNotice(text);setAdminNoticeError(error)};
+ const loadMessages=async()=>{
+  if(!supabase){setLoading(false);return;}
+  setLoading(true);
+  const {data,error}=await supabase.from('guestbook_messages').select('id,name,message,created_at').order('created_at',{ascending:false}).limit(100);
+  if(error){tell('Не удалось загрузить сообщения. Проверь настройки Supabase и политики доступа.',true);}
+  else{setMessages((data||[]) as GuestMessage[]);}
+  setLoading(false);
+ };
+ useEffect(()=>{
+  if(!supabase){setLoading(false);return;}
+  let active=true;
+  const syncAdmin=async(session:any)=>{
+   if(!active)return;
+   setHasSession(!!session);
+   if(!session){setIsAdmin(false);return;}
+   const {data,error}=await supabase.from('guestbook_admins').select('user_id').eq('user_id',session.user.id).maybeSingle();
+   if(active)setIsAdmin(!error&&!!data);
+  };
+  void loadMessages();
+  void supabase.auth.getSession().then(({data})=>syncAdmin(data.session));
+  const {data:{subscription}}=supabase.auth.onAuthStateChange((_event,session)=>{void Promise.resolve().then(()=>syncAdmin(session));});
+  const timer=window.setInterval(()=>{void loadMessages();},30000);
+  return()=>{active=false;window.clearInterval(timer);subscription.unsubscribe();};
+ },[]);
+ const submitMessage=async(e:React.FormEvent)=>{
+  e.preventDefault();
+  if(!supabase)return;
+  const cleanName=name.trim(),cleanMessage=message.trim();
+  if(cleanName.length<2||cleanName.length>40||cleanMessage.length<2||cleanMessage.length>1000){tell('Имя: 2–40 символов. Сообщение: 2–1000 символов.',true);return;}
+  setSending(true);tell('');
+  const {error}=await supabase.from('guestbook_messages').insert({name:cleanName,message:cleanMessage});
+  setSending(false);
+  if(error){tell('Не удалось отправить сообщение. Попробуй позже.',true);return;}
+  setName('');setMessage('');tell('Сообщение опубликовано.');await loadMessages();
+ };
+ const login=async(e:React.FormEvent)=>{
+  e.preventDefault();if(!supabase)return;
+  setAdminBusy(true);tellAdmin('Выполняется вход…');
+  const {error}=await supabase.auth.signInWithPassword({email:email.trim(),password});
+  setAdminBusy(false);
+  if(error){tellAdmin('Не удалось войти. Проверь email и пароль.',true);return;}
+  const {data:{session}}=await supabase.auth.getSession();
+  setHasSession(!!session);
+  if(session){
+   const {data}=await supabase.from('guestbook_admins').select('user_id').eq('user_id',session.user.id).maybeSingle();
+   setIsAdmin(!!data);
+   tellAdmin(data?'Вход выполнен.':'Аккаунт вошёл, но ему не выданы права администратора.',!data);
+  }
+ };
+ const logout=async()=>{
+  if(!supabase)return;await supabase.auth.signOut();setHasSession(false);setIsAdmin(false);tellAdmin('Вы вышли из панели администратора.');
+ };
+ const removeMessage=async(id:string)=>{
+  if(!supabase||!isAdmin||!window.confirm('Удалить это сообщение? Действие нельзя отменить.'))return;
+  const {error}=await supabase.from('guestbook_messages').delete().eq('id',id);
+  if(error){tellAdmin('Не удалось удалить сообщение. Проверь права администратора.',true);return;}
+  tellAdmin('Сообщение удалено.');await loadMessages();
+ };
+ return <><Heading title="Гостевая книга" subtitle="Оставь сообщение — оно появится после отправки"/>
+  {!supabaseConfigured&&<GlassCard className="guestbook-notice"><strong>Остался один шаг настройки</strong><p>Интерфейс готов, но не задан публичный ключ Supabase. Добавь переменную репозитория GitHub <code>SUPABASE_PUBLISHABLE_KEY</code> — инструкция находится в README.</p></GlassCard>}
+  <div className="guestbook-layout">
+   <GlassCard><h2>Оставить сообщение</h2><form className="guestbook-form" onSubmit={submitMessage}>
+    <label htmlFor="guest-name">Имя</label><input id="guest-name" value={name} onChange={e=>setName(e.target.value)} minLength={2} maxLength={40} required placeholder="Как к тебе обращаться?" disabled={!supabaseConfigured||sending}/>
+    <label htmlFor="guest-message">Сообщение</label><textarea id="guest-message" value={message} onChange={e=>setMessage(e.target.value)} minLength={2} maxLength={1000} rows={5} required placeholder="Напиши что-нибудь…" disabled={!supabaseConfigured||sending}/>
+    <button className="guest-submit" type="submit" disabled={!supabaseConfigured||sending}>{sending?'Отправка…':'Отправить ↗'}</button>
+    {notice&&<p className={noticeError?'guest-status error':'guest-status'} role="status">{notice}</p>}
+   </form></GlassCard>
+   <div className="guestbook-messages"><div className="guestbook-list-head"><h2>Сообщения</h2><button type="button" className="guest-refresh" onClick={()=>void loadMessages()} disabled={!supabaseConfigured||loading}>Обновить</button></div>
+    {loading?<GlassCard><p>Загружаем сообщения…</p></GlassCard>:messages.length===0?<GlassCard><p>Пока сообщений нет. Будь первым!</p></GlassCard>:messages.map(item=><GlassCard key={item.id} className="guest-message"><div className="guest-message-head"><strong>{item.name}</strong><time>{new Date(item.created_at).toLocaleString('ru-RU',{dateStyle:'medium',timeStyle:'short'})}</time></div><p>{item.message}</p>{isAdmin&&<button type="button" className="guest-delete" onClick={()=>void removeMessage(item.id)}>Удалить</button>}</GlassCard>)}
+   </div>
+  </div>
+  <GlassCard className="guest-admin"><button type="button" className="admin-toggle" onClick={()=>setAdminOpen(v=>!v)}>{adminOpen?'Скрыть панель администратора':'Панель администратора'}</button>
+   {adminOpen&&<div className="admin-content">{hasSession?<><p>{isAdmin?'Администратор авторизован':'Выполнен вход без прав администратора'}</p><button type="button" className="guest-refresh" onClick={()=>void logout()}>Выйти</button></>:<form className="guestbook-form admin-form" onSubmit={login}><label htmlFor="admin-email">Email администратора</label><input id="admin-email" type="email" autoComplete="username" value={email} onChange={e=>setEmail(e.target.value)} required disabled={!supabaseConfigured||adminBusy}/><label htmlFor="admin-password">Пароль</label><input id="admin-password" type="password" autoComplete="current-password" value={password} onChange={e=>setPassword(e.target.value)} required disabled={!supabaseConfigured||adminBusy}/><button className="guest-submit" type="submit" disabled={!supabaseConfigured||adminBusy}>{adminBusy?'Вход…':'Войти'}</button></form>}
+    {adminNotice&&<p className={adminNoticeError?'guest-status error':'guest-status'} role="status">{adminNotice}</p>}
+   </div>}
+  </GlassCard>
+ </>;
+}
 export function App(){let content:React.ReactNode;switch(page){case'home':content=<Home/>;break;case'about':content=<About/>;break;case'setup':content=<Setup/>;break;case'projects':content=<Projects/>;break;case'activity':content=<Activity/>;break;case'music':content=<Music/>;break;case'wishlist':content=<Wishlist/>;break;default:content=<Guestbook/>;}return <Layout>{content}</Layout>}
