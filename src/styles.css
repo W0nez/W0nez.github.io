@@ -154,3 +154,17 @@ html.lite-mode .site-menu-panel{background:#050505;box-shadow:none}
 .music-upload-button,.music-upload-button:hover,.music-upload-button:focus,
 .site-menu-panel nav a.active,.site-menu-panel nav a.active:hover,
 .site-menu-panel nav a:hover{color:#000!important}
+
+
+/* Ensure hero Liquid Glass links keep readable black labels on white buttons */
+.actions a,
+.actions a:link,
+.actions a:visited,
+.actions a:hover,
+.actions a:focus,
+.actions a:active,
+.actions a *{
+  color:#000!important;
+  -webkit-text-fill-color:#000!important;
+}
+.actions a{background:#fff!important;border-color:#fff!important}
