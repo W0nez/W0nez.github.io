@@ -17,14 +17,14 @@ function Layout({children}:{children:React.ReactNode}){
  useEffect(()=>{const closeOnEscape=(event:KeyboardEvent)=>{if(event.key==='Escape')setMenuOpen(false)};window.addEventListener('keydown',closeOnEscape);return()=>window.removeEventListener('keydown',closeOnEscape)},[]);
  useEffect(()=>{document.body.style.overflow=menuOpen?'hidden':'';return()=>{document.body.style.overflow=''}},[menuOpen]);
  return <>{!liteMode&&<ThreeBackground/>}<header className="topbar">
-  <a className="brand" href={base}>W0nez<span>.</span></a>
+  <a className="brand" href={base}>W0nex<span className="brand-cursor">_</span></a>
   <div className="header-controls">
    <button type="button" className="menu-toggle" aria-label="Открыть меню" aria-expanded={menuOpen} aria-controls="site-menu" onClick={()=>setMenuOpen(true)}><span/><span/><span/></button>
   </div>
  </header>
  {menuOpen&&createPortal(<div className="site-menu-overlay" onClick={()=>setMenuOpen(false)}>
   <section className="site-menu-panel" id="site-menu" role="dialog" aria-modal="true" aria-label="Навигация" onClick={event=>event.stopPropagation()}>
-   <div className="site-menu-top"><a className="brand" href={base}>W0nez<span>.</span></a><button type="button" className="menu-close" aria-label="Закрыть меню" onClick={()=>setMenuOpen(false)}>×</button></div>
+   <div className="site-menu-top"><a className="brand" href={base}>W0nex<span className="brand-cursor">_</span></a><button type="button" className="menu-close" aria-label="Закрыть меню" onClick={()=>setMenuOpen(false)}>×</button></div>
    <p className="menu-heading">НАВИГАЦИЯ</p>
    <nav aria-label="Основная навигация">{pages.map(p=><a className={p.id===page?'active':''} href={p.href} key={p.id} onClick={()=>setMenuOpen(false)}>{p.label}<span>↗</span></a>)}</nav>
    <div className="menu-divider"/>
