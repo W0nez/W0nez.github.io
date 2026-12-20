@@ -5,6 +5,7 @@ React 19 + TypeScript + Vite + Tailwind CSS 4. Каждая страница и�
 ## Запуск
 ```bash
 npm install
+npx shadcn@4.24.1 add https://liquidglass.onemorethink.dev/r/liquid-glass.json --yes
 npm run dev
 npm run build
 ```
@@ -17,7 +18,7 @@ npm run build
 ```bash
 npx shadcn@4.24.1 add https://liquidglass.onemorethink.dev/r/liquid-glass.json
 ```
-В текущей среде не было сетевого доступа к GitHub/npm, поэтому исходники оригинальной библиотеки не скачаны. Workflow публикации автоматически устанавливает оригинальный набор из официального реестра. До установки в локальной копии кнопки и карточки остаются временными оболочками; не выдавай их за оригинальные компоненты. Не изменяй исходники библиотеки.
+В приложении используются оригинальные `GlassButton` и `GlassCard` из `@/components/liquid-glass`. GitHub Actions устанавливает их из официального реестра перед сборкой. Для локальной разработки выполни команду установки выше. Исходники библиотеки не изменяй.
 
 ## Сохранено
 `data/*.json`, SQL Supabase, Steam updater, workflow GitHub Actions, Supabase config и прежний JS гостевой книги сохранены. Steam updater направлен на `public/data/steam.json`, откуда Vite публикует данные.
