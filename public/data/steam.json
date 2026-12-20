@@ -1,12 +1,93 @@
 {
-  "steam_id": null,
+  "steam_id": "76561199507656566",
   "profile_url": "https://steamcommunity.com/id/Wonex2249/",
-  "personaname": "Wonex2249",
-  "avatar": null,
+  "personaname": "Вынь я перну",
+  "avatar": "https://avatars.steamstatic.com/9c37cd6a27a529c2cc91c7255fa26f1bb79d5044_full.jpg",
   "personastate": 0,
-  "status": "Ожидает первого обновления",
+  "status": "Не в сети",
   "current_game": null,
-  "recently_played": [],
-  "updated_at": null,
+  "recently_played": [
+    {
+      "appid": 570,
+      "name": "Dota 2",
+      "playtime_2weeks": 1343,
+      "playtime_forever": 67910,
+      "icon": "https://media.steampowered.com/steamcommunity/public/images/apps/570/48eb825bb93787945065b460bdc109e395384ebf.jpg",
+      "url": "https://store.steampowered.com/app/570/"
+    },
+    {
+      "appid": 284160,
+      "name": "BeamNG.drive",
+      "playtime_2weeks": 116,
+      "playtime_forever": 684,
+      "icon": "https://media.steampowered.com/steamcommunity/public/images/apps/284160/34f8997c32b2f463caf2014aab4a95109a896ecc.jpg",
+      "url": "https://store.steampowered.com/app/284160/"
+    },
+    {
+      "appid": 1144200,
+      "name": "Ready or Not",
+      "playtime_2weeks": 93,
+      "playtime_forever": 1802,
+      "icon": "https://media.steampowered.com/steamcommunity/public/images/apps/1144200/2ff04d6677a45dd95f0add718d646185539a82d8.jpg",
+      "url": "https://store.steampowered.com/app/1144200/"
+    },
+    {
+      "appid": 2027330,
+      "name": "GoreBox",
+      "playtime_2weeks": 83,
+      "playtime_forever": 905,
+      "icon": "https://media.steampowered.com/steamcommunity/public/images/apps/2027330/f0c12ee6f09500cbf8ee76eb2c0d4ca138b0702a.jpg",
+      "url": "https://store.steampowered.com/app/2027330/"
+    },
+    {
+      "appid": 730,
+      "name": "Counter-Strike 2",
+      "playtime_2weeks": 80,
+      "playtime_forever": 16586,
+      "icon": "https://media.steampowered.com/steamcommunity/public/images/apps/730/8dbc71957312bbd3baea65848b545be9eae2a355.jpg",
+      "url": "https://store.steampowered.com/app/730/"
+    },
+    {
+      "appid": 1167630,
+      "name": "Teardown",
+      "playtime_2weeks": 40,
+      "playtime_forever": 300,
+      "icon": "https://media.steampowered.com/steamcommunity/public/images/apps/1167630/2820515b4c8ed6e78724c6a0e5903e7c2a95dce8.jpg",
+      "url": "https://store.steampowered.com/app/1167630/"
+    },
+    {
+      "appid": 431960,
+      "name": "Wallpaper Engine",
+      "playtime_2weeks": 18,
+      "playtime_forever": 3761,
+      "icon": "https://media.steampowered.com/steamcommunity/public/images/apps/431960/72edaed9d748c6cf7397ffb1c83f0b837b9ebd9d.jpg",
+      "url": "https://store.steampowered.com/app/431960/"
+    },
+    {
+      "appid": 414700,
+      "name": "Outlast 2",
+      "playtime_2weeks": 16,
+      "playtime_forever": 16,
+      "icon": "https://media.steampowered.com/steamcommunity/public/images/apps/414700/f336155a1714d0d413dea897f63ef19ee1f7cf21.jpg",
+      "url": "https://store.steampowered.com/app/414700/"
+    },
+    {
+      "appid": 238320,
+      "name": "Outlast",
+      "playtime_2weeks": 3,
+      "playtime_forever": 139,
+      "icon": "https://media.steampowered.com/steamcommunity/public/images/apps/238320/46bd3df92d4693d3b2af113bf8f31c2cbdadb20a.jpg",
+      "url": "https://store.steampowered.com/app/238320/"
+    },
+    {
+      "appid": 271590,
+      "name": "Grand Theft Auto V Legacy",
+      "playtime_2weeks": 1,
+      "playtime_forever": 194137,
+      "icon": "https://media.steampowered.com/steamcommunity/public/images/apps/271590/1e72f87eb927fa1485e68aefaff23c7fd7178251.jpg",
+      "url": "https://store.steampowered.com/app/271590/"
+    }
+  ],
+  "updated_at": "2026-12-20T14:27:39.897516+00:00",
   "error": null
 }
