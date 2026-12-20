@@ -1,4 +1,5 @@
 import React,{useEffect,useState} from 'react';
+import { createPortal } from 'react-dom';
 import { GlassButton as LiquidGlassButton, GlassCard as LiquidGlassCard } from '@/components/liquid-glass';
 import { ThreeBackground } from '@/components/ThreeBackground';
 import { supabase, supabaseConfigured } from '@/lib/supabase';
@@ -8,21 +9,29 @@ const base=import.meta.env.BASE_URL;
 const pages:{id:Page;label:string;href:string}[]=[{id:'home',label:'Главная',href:base},{id:'about',label:'Обо мне',href:`${base}about.html`},{id:'setup',label:'Сетап',href:`${base}setup.html`},{id:'projects',label:'Проекты',href:`${base}projects.html`},{id:'activity',label:'Активность',href:`${base}activity.html`},{id:'music',label:'Музыка',href:`${base}music.html`},{id:'wishlist',label:'Wishlist',href:`${base}wishlist.html`},{id:'guestbook',label:'Гостевая книга',href:`${base}guestbook.html`}];
 const path=location.pathname.replace(/\/+$/,'')||'/';const page:Page=pages.find(p=>p.href.replace(/\/+$/,'')===path)?.id||'home';
 function GlassCard({children,className=''}:{children:React.ReactNode;className?:string}){return <LiquidGlassCard tint={0.62} className={`p-6 ${className}`}>{children}</LiquidGlassCard>}
-function GlassButton({children,href}:{children:React.ReactNode;href:string}){return <LiquidGlassButton asChild material="tinted" className="bg-[#a995ff] text-[#100d1c]"><a href={href}>{children}</a></LiquidGlassButton>}
+function GlassButton({children,href}:{children:React.ReactNode;href:string}){return <LiquidGlassButton asChild material="tinted" className="bg-white text-black"><a href={href}>{children}</a></LiquidGlassButton>}
 function Layout({children}:{children:React.ReactNode}){
  const [menuOpen,setMenuOpen]=useState(false);
  const [liteMode,setLiteMode]=useState(()=>{try{return localStorage.getItem('w0nez-lite-mode')==='true'}catch{return false}});
  useEffect(()=>{document.documentElement.classList.toggle('lite-mode',liteMode);try{localStorage.setItem('w0nez-lite-mode',String(liteMode))}catch{}},[liteMode]);
  useEffect(()=>{const closeOnEscape=(event:KeyboardEvent)=>{if(event.key==='Escape')setMenuOpen(false)};window.addEventListener('keydown',closeOnEscape);return()=>window.removeEventListener('keydown',closeOnEscape)},[]);
+ useEffect(()=>{document.body.style.overflow=menuOpen?'hidden':'';return()=>{document.body.style.overflow=''}},[menuOpen]);
  return <>{!liteMode&&<ThreeBackground/>}<header className="topbar">
   <a className="brand" href={base}>W0nez<span>.</span></a>
   <div className="header-controls">
-   <button type="button" className={`menu-toggle${menuOpen?' is-open':''}`} aria-label={menuOpen?'Закрыть меню':'Открыть меню'} aria-expanded={menuOpen} aria-controls="site-menu" onClick={()=>setMenuOpen(v=>!v)}><span/><span/><span/></button>
-   {menuOpen&&<div className="site-menu" id="site-menu"><p className="menu-heading">НАВИГАЦИЯ</p>
-    <nav aria-label="Основная навигация">{pages.map(p=><a className={p.id===page?'active':''} href={p.href} key={p.id} onClick={()=>setMenuOpen(false)}>{p.label}<span>↗</span></a>)}</nav>
-    <div className="menu-divider"/><button type="button" className="lite-mode-toggle" role="switch" aria-checked={liteMode} onClick={()=>setLiteMode(v=>!v)}><span><strong>Лёгкая версия</strong><small>Без 3D и тяжёлых эффектов</small></span><span className={`mode-switch${liteMode?' enabled':''}`} aria-hidden="true"><i/></span></button>
-   </div>}
-  </div></header><main>{children}</main></>;
+   <button type="button" className="menu-toggle" aria-label="Открыть меню" aria-expanded={menuOpen} aria-controls="site-menu" onClick={()=>setMenuOpen(true)}><span/><span/><span/></button>
+  </div>
+ </header>
+ {menuOpen&&createPortal(<div className="site-menu-overlay" onClick={()=>setMenuOpen(false)}>
+  <section className="site-menu-panel" id="site-menu" role="dialog" aria-modal="true" aria-label="Навигация" onClick={event=>event.stopPropagation()}>
+   <div className="site-menu-top"><a className="brand" href={base}>W0nez<span>.</span></a><button type="button" className="menu-close" aria-label="Закрыть меню" onClick={()=>setMenuOpen(false)}>×</button></div>
+   <p className="menu-heading">НАВИГАЦИЯ</p>
+   <nav aria-label="Основная навигация">{pages.map(p=><a className={p.id===page?'active':''} href={p.href} key={p.id} onClick={()=>setMenuOpen(false)}>{p.label}<span>↗</span></a>)}</nav>
+   <div className="menu-divider"/>
+   <button type="button" className="lite-mode-toggle" role="switch" aria-checked={liteMode} onClick={()=>setLiteMode(v=>!v)}><span><strong>Лёгкая версия</strong><small>Без 3D и тяжёлых эффектов</small></span><span className={`mode-switch${liteMode?' enabled':''}`} aria-hidden="true"><i/></span></button>
+  </section>
+ </div>,document.body)}
+ <main>{children}</main></>;
 }
 function Heading({title,subtitle}:{title:string;subtitle:string}){return <div className="page-heading"><p className="eyebrow">W0NEZ / PERSONAL</p><h1>{title}</h1><p>{subtitle}</p></div>}
 const socialLinks=[
