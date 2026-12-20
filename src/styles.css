@@ -144,3 +144,13 @@ body{background:radial-gradient(ellipse at 75% 15%,#171717 0,transparent 38%),#0
 @media(max-width:720px){.site-menu-overlay{justify-content:stretch}.site-menu-panel{width:100%;border-left:0;padding-left:22px;padding-right:22px}}
 html.lite-mode .site-menu-overlay{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(0,0,0,.94)}
 html.lite-mode .site-menu-panel{background:#050505;box-shadow:none}
+
+/* Brand cursor animation and guaranteed black text on white controls */
+.brand-cursor{display:inline-block;color:#fff;animation:brand-cursor-pulse .62s ease-in-out infinite alternate}
+@keyframes brand-cursor-pulse{from{color:#fff}to{color:#383838}}
+@media(prefers-reduced-motion:reduce){.brand-cursor{animation:none;color:#fff}}
+.glass-button,.glass-button:link,.glass-button:visited,.glass-button:hover,.glass-button:focus,.glass-button:active,
+.guest-submit,.guest-submit:hover,.guest-submit:focus,.guest-submit:active,
+.music-upload-button,.music-upload-button:hover,.music-upload-button:focus,
+.site-menu-panel nav a.active,.site-menu-panel nav a.active:hover,
+.site-menu-panel nav a:hover{color:#000!important}
