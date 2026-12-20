@@ -4,14 +4,16 @@
     "group": "Периферия",
     "name": "Thunderobot 100Hz",
     "description": "1920 × 1080 · 100 Гц",
-    "image": "https://static.mvideo.ru/Big/400254454bb1.jpg"
+    "image": "https://www.mvideo.ru/Big/400254454bb5.jpg",
+    "imageFallback": "images/monitor.svg"
   },
   {
     "category": "КЛАВИАТУРА",
     "group": "Периферия",
     "name": "IO type v2 Ice Cream",
     "description": "Механическая клавиатура",
-    "image": "https://ibay.az/image/cache/og_images/0596e9fda2343bbd0f81c387c35cdcf6.jpg"
+    "image": "https://avatars.mds.yandex.net/get-mpic/12424084/2a00000194801c9e4910372b689fc106307b/orig",
+    "imageFallback": "images/keyboard.svg"
   },
   {
     "category": "МЫШЬ",
