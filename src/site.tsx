@@ -15,7 +15,46 @@ function Home(){return <><div className="hero"><p className="eyebrow">PERSONAL S
 function About(){const [d,s]=useState<any>(null),[p,sp]=useState<any>(null);useEffect(()=>{Promise.all([fetch(`${base}data/about.json`).then(r=>r.json()),fetch(`${base}data/profile.json`).then(r=>r.json())]).then(([a,b])=>{s(a);sp(b)}).catch(()=>{});},[]);return <><Heading title="Обо мне" subtitle="Немного информации и интересов"/><GlassCard><h2>{p?.name||'W0nez'} · {p?.nickname||'W0nez'}</h2><p>{p?.bio}</p><div className="tags">{d?.interests?.map((x:string)=><span key={x}>{x}</span>)}</div><p>Учёба: {d?.studying}</p><p>Игры: {d?.games?.join(', ')}</p><p>Музыка: {d?.music_genres?.join(', ')}</p></GlassCard></>}
 function Setup(){const [items,s]=useState<any[]>([]);useEffect(()=>{fetch(`${base}data/setup.json`).then(r=>r.json()).then(s).catch(()=>{});},[]);const cards=(group:string)=><div className="grid">{items.filter(x=>x.group===group).map(x=><GlassCard key={x.name}>{x.image&&<img className="device" src={x.image} alt={x.name}/>}<p className="eyebrow">{x.category}</p><h2>{x.name}</h2><p>{x.description}</p></GlassCard>)}</div>;return <><Heading title="Сетап" subtitle="Устройства и комплектующие"/><h2>Периферия</h2>{cards('Периферия')}<h2 className="section-title">Комплектующие</h2>{cards('Комплектующие')}</>}
 function Projects(){const [repos,s]=useState<any[]>([]),[error,se]=useState('');useEffect(()=>{fetch('https://api.github.com/users/W0nez/repos?type=owner&sort=updated&per_page=100').then(r=>{if(!r.ok)throw Error();return r.json()}).then(s).catch(()=>se('Не удалось загрузить репозитории GitHub'));},[]);return <><Heading title="Проекты" subtitle="Публичные репозитории GitHub"/>{error&&<p>{error}</p>}<div className="grid">{repos.map(r=><GlassCard key={r.id}><p className="eyebrow">{r.language||'REPOSITORY'}</p><h2>{r.name}</h2><p>{r.description||'Описание пока не добавлено'}</p><a className="inline-link" href={r.html_url} target="_blank" rel="noreferrer">Открыть на GitHub ↗</a></GlassCard>)}</div></>}
-function Activity(){const [steam,s]=useState<any>(null),[events,se]=useState<any[]>([]);useEffect(()=>{const u=()=>{fetch(`${base}data/steam.json`).then(r=>r.json()).then(s).catch(()=>{});fetch('https://api.github.com/users/W0nez/events/public?per_page=10').then(r=>r.json()).then(se).catch(()=>{});};u();const id=setInterval(u,300000);return()=>clearInterval(id)},[]);return <><Heading title="Активность" subtitle="Сначала Steam, затем GitHub"/><h2>Steam</h2><GlassCard><h3>{steam?.personaname||'Wonex2249'}</h3><p>{steam?.status||'Ожидает обновления'}</p>{steam?.current_game&&<p>Сейчас играет: {steam.current_game}</p>}<a className="inline-link" href="https://steamcommunity.com/id/Wonex2249/" target="_blank" rel="noreferrer">Профиль Steam ↗</a></GlassCard><h2 className="section-title">GitHub</h2><div className="stack">{events.map(e=><GlassCard key={e.id}><p className="eyebrow">{new Date(e.created_at).toLocaleString('ru-RU')}</p><b>{e.type}</b><p>{e.repo?.name}</p></GlassCard>)}</div></>}
+function Activity(){
+ const [steam,s]=useState<any>(null),[events,se]=useState<any[]>([]);
+ useEffect(()=>{
+  const update=()=>{
+   fetch(`${base}data/steam.json`).then(r=>r.json()).then(s).catch(()=>{});
+   fetch('https://api.github.com/users/W0nez/events/public?per_page=10').then(r=>r.json()).then(se).catch(()=>{});
+  };
+  update();
+  const id=setInterval(update,300000);
+  return()=>clearInterval(id);
+ },[]);
+ const recentGames=Array.isArray(steam?.recently_played)?steam.recently_played:[];
+ const updatedAt=steam?.updated_at?new Date(steam.updated_at).toLocaleString('ru-RU',{dateStyle:'medium',timeStyle:'short'}):null;
+ return <><Heading title="Активность" subtitle="Сначала Steam, затем GitHub"/>
+  <h2>Steam</h2>
+  <GlassCard className="steam-profile-card">
+   <div className="steam-profile">
+    {steam?.avatar?<img className="steam-avatar" src={steam.avatar} alt="Аватар Steam"/>:<div className="steam-avatar steam-avatar-placeholder">S</div>}
+    <div className="steam-profile-info">
+     <h3>{steam?.personaname||'Wonex2249'}</h3>
+     <p className="steam-status">{steam?.status||'Ожидает обновления'}</p>
+     {steam?.current_game&&<p className="steam-current-game">Сейчас играет: <strong>{steam.current_game}</strong></p>}
+     {updatedAt&&<p className="steam-updated">Последнее изменение данных: {updatedAt}</p>}
+     <a className="inline-link" href="https://steamcommunity.com/id/Wonex2249/" target="_blank" rel="noreferrer">Профиль Steam ↗</a>
+    </div>
+   </div>
+   <div className="steam-recent">
+    <h3>Недавно играл</h3>
+    {recentGames.length?
+     <div className="steam-games-grid">{recentGames.slice(0,6).map((game:any)=><a className="steam-game" href={game.url||'https://store.steampowered.com/'} target="_blank" rel="noreferrer" key={game.appid||game.name}>
+      {game.icon?<img src={game.icon} alt="" loading="lazy"/>:<div className="steam-game-icon-placeholder">?</div>}
+      <span className="steam-game-info"><strong>{game.name}</strong><small>За 2 недели: {Math.round((game.playtime_2weeks||0)/60)} ч</small></span>
+     </a>)}</div>:
+     <p className="steam-empty">Список недавних игр пока не получен. Проверь настройки приватности игрового профиля Steam.</p>}
+   </div>
+  </GlassCard>
+  <h2 className="section-title">GitHub</h2>
+  <div className="stack">{events.map(e=><GlassCard key={e.id}><p className="eyebrow">{new Date(e.created_at).toLocaleString('ru-RU')}</p><b>{e.type}</b><p>{e.repo?.name}</p></GlassCard>)}</div>
+ </>;
+}
 function Music(){
  const [isAdmin,setIsAdmin]=useState(false);
  const [checkingAdmin,setCheckingAdmin]=useState(true);
