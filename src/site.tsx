@@ -13,7 +13,7 @@ function Layout({children}:{children:React.ReactNode}){return <><ThreeBackground
 function Heading({title,subtitle}:{title:string;subtitle:string}){return <div className="page-heading"><p className="eyebrow">W0NEZ / PERSONAL</p><h1>{title}</h1><p>{subtitle}</p></div>}
 function Home(){return <><div className="hero"><p className="eyebrow">PERSONAL SPACE / 2026</p><h1>Привет, я <span>W0nez</span></h1><p className="lead">Программирование, игры и технологии</p><div className="actions"><GlassButton href={`${base}about.html`}>Обо мне ↗</GlassButton><GlassButton href={`${base}projects.html`}>Мои проекты ↗</GlassButton></div></div><div className="grid"><GlassCard><p className="eyebrow">GITHUB</p><h2>Разработка</h2><p>Мои проекты и эксперименты с технологиями</p><GlassButton href={`${base}projects.html`}>Открыть проекты</GlassButton></GlassCard><GlassCard><p className="eyebrow">ACTIVITY</p><h2>Активность</h2><p>Steam и GitHub в одном месте</p><GlassButton href={`${base}activity.html`}>Посмотреть</GlassButton></GlassCard></div></>}
 function About(){const [d,s]=useState<any>(null),[p,sp]=useState<any>(null);useEffect(()=>{Promise.all([fetch(`${base}data/about.json`).then(r=>r.json()),fetch(`${base}data/profile.json`).then(r=>r.json())]).then(([a,b])=>{s(a);sp(b)}).catch(()=>{});},[]);return <><Heading title="Обо мне" subtitle="Немного информации и интересов"/><GlassCard><h2>{p?.name||'W0nez'} · {p?.nickname||'W0nez'}</h2><p>{p?.bio}</p><div className="tags">{d?.interests?.map((x:string)=><span key={x}>{x}</span>)}</div><p>Учёба: {d?.studying}</p><p>Игры: {d?.games?.join(', ')}</p><p>Музыка: {d?.music_genres?.join(', ')}</p></GlassCard></>}
-function Setup(){const [items,s]=useState<any[]>([]);useEffect(()=>{fetch(`${base}data/setup.json`).then(r=>r.json()).then(s).catch(()=>{});},[]);const cards=(group:string)=><div className="grid">{items.filter(x=>x.group===group).map(x=><GlassCard key={x.name}>{x.image&&<img className="device" src={x.image} alt={x.name}/>}<p className="eyebrow">{x.category}</p><h2>{x.name}</h2><p>{x.description}</p></GlassCard>)}</div>;return <><Heading title="Сетап" subtitle="Устройства и комплектующие"/><h2>Периферия</h2>{cards('Периферия')}<h2 className="section-title">Комплектующие</h2>{cards('Комплектующие')}</>}
+function Setup(){const [items,s]=useState<any[]>([]);useEffect(()=>{fetch(`${base}data/setup.json`).then(r=>{if(!r.ok)throw Error('setup.json unavailable');return r.json();}).then(s).catch(()=>{});},[]);const cards=(group:string)=><div className="grid">{items.filter(x=>x.group===group).map(x=><GlassCard key={x.name}>{x.image&&<img className="device" src={x.image} alt={x.name} loading="lazy" referrerPolicy="no-referrer" onError={e=>{const img=e.currentTarget;const fallback=x.imageFallback?`${base}${x.imageFallback}`:'';if(fallback&&img.src!==new URL(fallback,location.href).href)img.src=fallback;else img.style.display='none';}}/>}<p className="eyebrow">{x.category}</p><h2>{x.name}</h2><p>{x.description}</p></GlassCard>)}</div>;return <><Heading title="Сетап" subtitle="Устройства и комплектующие"/><h2>Периферия</h2>{cards('Периферия')}<h2 className="section-title">Комплектующие</h2>{cards('Комплектующие')}</>}
 function Projects(){const [repos,s]=useState<any[]>([]),[error,se]=useState('');useEffect(()=>{fetch('https://api.github.com/users/W0nez/repos?type=owner&sort=updated&per_page=100').then(r=>{if(!r.ok)throw Error();return r.json()}).then(s).catch(()=>se('Не удалось загрузить репозитории GitHub'));},[]);return <><Heading title="Проекты" subtitle="Публичные репозитории GitHub"/>{error&&<p>{error}</p>}<div className="grid">{repos.map(r=><GlassCard key={r.id}><p className="eyebrow">{r.language||'REPOSITORY'}</p><h2>{r.name}</h2><p>{r.description||'Описание пока не добавлено'}</p><a className="inline-link" href={r.html_url} target="_blank" rel="noreferrer">Открыть на GitHub ↗</a></GlassCard>)}</div></>}
 function Activity(){
  const [steam,s]=useState<any>(null),[events,se]=useState<any[]>([]);
@@ -76,7 +76,7 @@ function Music(){
   const {data:{subscription}}=supabase.auth.onAuthStateChange((_event,session)=>{void Promise.resolve().then(()=>checkAdmin(session));});
   return()=>{active=false;subscription.unsubscribe();};
  },[]);
- const trackUrl=supabase?.storage.from('music').getPublicUrl('kylom.mp3').data.publicUrl||'';
+ const trackUrl='https://tmshmpbsqcaocnpctziw.supabase.co/storage/v1/object/public/music/kylom.mp3';
  const uploadTrack=async(e:React.ChangeEvent<HTMLInputElement>)=>{
   const file=e.target.files?.[0];
   e.target.value='';
@@ -92,7 +92,7 @@ function Music(){
   if(!session){setUploadError(true);setUploadNotice('Сначала войди в аккаунт администратора через гостевую книгу.');return;}
   setUploading(true);setProgress(0);setUploadError(false);setUploadNotice('Подготовка загрузки…');
   const upload=new tus.Upload(file,{
-   endpoint:'https://tmshmpbsqcaocnpctziw.storage.supabase.co/storage/v1/upload/resumable',
+   endpoint:'https://tmshmpbsqcaocnpctziw.supabase.co/storage/v1/upload/resumable',
    retryDelays:[0,3000,5000,10000,20000],
    headers:{authorization:'Bearer '+session.access_token,apikey:import.meta.env.VITE_SUPABASE_ANON_KEY,'x-upsert':'true'},
    uploadDataDuringCreation:true,
