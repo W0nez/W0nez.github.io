@@ -11,8 +11,7 @@ function GlassCard({children,className=''}:{children:React.ReactNode;className?:
 function GlassButton({children,href}:{children:React.ReactNode;href:string}){return <LiquidGlassButton asChild material="tinted" className="bg-[#a995ff] text-[#100d1c]"><a href={href}>{children}</a></LiquidGlassButton>}
 function Layout({children}:{children:React.ReactNode}){
  const [menuOpen,setMenuOpen]=useState(false);
- const [liteMode,setLiteMode]=useState(false);
- useEffect(()=>{try{setLiteMode(localStorage.getItem('w0nez-lite-mode')==='true')}catch{}},[]);
+ const [liteMode,setLiteMode]=useState(()=>{try{return localStorage.getItem('w0nez-lite-mode')==='true'}catch{return false}});
  useEffect(()=>{document.documentElement.classList.toggle('lite-mode',liteMode);try{localStorage.setItem('w0nez-lite-mode',String(liteMode))}catch{}},[liteMode]);
  useEffect(()=>{const closeOnEscape=(event:KeyboardEvent)=>{if(event.key==='Escape')setMenuOpen(false)};window.addEventListener('keydown',closeOnEscape);return()=>window.removeEventListener('keydown',closeOnEscape)},[]);
  return <>{!liteMode&&<ThreeBackground/>}<header className="topbar">
