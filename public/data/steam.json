@@ -10,8 +10,8 @@
     {
       "appid": 570,
       "name": "Dota 2",
-      "playtime_2weeks": 1032,
-      "playtime_forever": 68207,
+      "playtime_2weeks": 1160,
+      "playtime_forever": 68335,
       "icon": "https://media.steampowered.com/steamcommunity/public/images/apps/570/48eb825bb93787945065b460bdc109e395384ebf.jpg",
       "url": "https://store.steampowered.com/app/570/"
     },
@@ -32,14 +32,6 @@
       "url": "https://store.steampowered.com/app/284160/"
     },
     {
-      "appid": 730,
-      "name": "Counter-Strike 2",
-      "playtime_2weeks": 52,
-      "playtime_forever": 16586,
-      "icon": "https://media.steampowered.com/steamcommunity/public/images/apps/730/8dbc71957312bbd3baea65848b545be9eae2a355.jpg",
-      "url": "https://store.steampowered.com/app/730/"
-    },
-    {
       "appid": 629520,
       "name": "Soundpad",
       "playtime_2weeks": 46,
@@ -56,20 +48,20 @@
       "url": "https://store.steampowered.com/app/1167630/"
     },
     {
-      "appid": 2027330,
-      "name": "GoreBox",
-      "playtime_2weeks": 37,
-      "playtime_forever": 905,
-      "icon": "https://media.steampowered.com/steamcommunity/public/images/apps/2027330/f0c12ee6f09500cbf8ee76eb2c0d4ca138b0702a.jpg",
-      "url": "https://store.steampowered.com/app/2027330/"
-    },
-    {
       "appid": 431960,
       "name": "Wallpaper Engine",
       "playtime_2weeks": 18,
       "playtime_forever": 3761,
       "icon": "https://media.steampowered.com/steamcommunity/public/images/apps/431960/72edaed9d748c6cf7397ffb1c83f0b837b9ebd9d.jpg",
       "url": "https://store.steampowered.com/app/431960/"
+    },
+    {
+      "appid": 730,
+      "name": "Counter-Strike 2",
+      "playtime_2weeks": 4,
+      "playtime_forever": 16586,
+      "icon": "https://media.steampowered.com/steamcommunity/public/images/apps/730/8dbc71957312bbd3baea65848b545be9eae2a355.jpg",
+      "url": "https://store.steampowered.com/app/730/"
     },
     {
       "appid": 271590,
@@ -80,6 +72,6 @@
       "url": "https://store.steampowered.com/app/271590/"
     }
   ],
-  "updated_at": "2026-12-23T01:35:25.927820+00:00",
+  "updated_at": "2026-12-23T15:28:54.917063+00:00",
   "error": null
 }
