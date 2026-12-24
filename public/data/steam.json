@@ -10,8 +10,8 @@
     {
       "appid": 570,
       "name": "Dota 2",
-      "playtime_2weeks": 973,
-      "playtime_forever": 68340,
+      "playtime_2weeks": 853,
+      "playtime_forever": 68379,
       "icon": "https://media.steampowered.com/steamcommunity/public/images/apps/570/48eb825bb93787945065b460bdc109e395384ebf.jpg",
       "url": "https://store.steampowered.com/app/570/"
     },
@@ -27,7 +27,7 @@
       "appid": 284160,
       "name": "BeamNG.drive",
       "playtime_2weeks": 73,
-      "playtime_forever": 684,
+      "playtime_forever": 685,
       "icon": "https://media.steampowered.com/steamcommunity/public/images/apps/284160/34f8997c32b2f463caf2014aab4a95109a896ecc.jpg",
       "url": "https://store.steampowered.com/app/284160/"
     },
@@ -72,6 +72,6 @@
       "url": "https://store.steampowered.com/app/271590/"
     }
   ],
-  "updated_at": "2026-12-24T15:00:09.365213+00:00",
+  "updated_at": "2026-12-24T20:33:43.622649+00:00",
   "error": null
 }
