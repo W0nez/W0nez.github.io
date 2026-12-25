@@ -3,8 +3,8 @@
   "profile_url": "https://steamcommunity.com/id/Wonex2249/",
   "personaname": "Вынь я перну",
   "avatar": "https://avatars.steamstatic.com/9c37cd6a27a529c2cc91c7255fa26f1bb79d5044_full.jpg",
-  "personastate": 3,
-  "status": "Нет на месте",
+  "personastate": 0,
+  "status": "Не в сети",
   "current_game": null,
   "recently_played": [
     {
@@ -72,6 +72,6 @@
       "url": "https://store.steampowered.com/app/271590/"
     }
   ],
-  "updated_at": "2026-12-24T20:33:43.622649+00:00",
+  "updated_at": "2026-12-25T00:47:12.571439+00:00",
   "error": null
 }
