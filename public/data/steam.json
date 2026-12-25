@@ -5,13 +5,13 @@
   "avatar": "https://avatars.steamstatic.com/9c37cd6a27a529c2cc91c7255fa26f1bb79d5044_full.jpg",
   "personastate": 1,
   "status": "В сети",
-  "current_game": null,
+  "current_game": "Dota 2",
   "recently_played": [
     {
       "appid": 570,
       "name": "Dota 2",
-      "playtime_2weeks": 853,
-      "playtime_forever": 68379,
+      "playtime_2weeks": 976,
+      "playtime_forever": 68500,
       "icon": "https://media.steampowered.com/steamcommunity/public/images/apps/570/48eb825bb93787945065b460bdc109e395384ebf.jpg",
       "url": "https://store.steampowered.com/app/570/"
     },
@@ -32,20 +32,20 @@
       "url": "https://store.steampowered.com/app/284160/"
     },
     {
+      "appid": 1167630,
+      "name": "Teardown",
+      "playtime_2weeks": 72,
+      "playtime_forever": 331,
+      "icon": "https://media.steampowered.com/steamcommunity/public/images/apps/1167630/2820515b4c8ed6e78724c6a0e5903e7c2a95dce8.jpg",
+      "url": "https://store.steampowered.com/app/1167630/"
+    },
+    {
       "appid": 629520,
       "name": "Soundpad",
       "playtime_2weeks": 46,
       "playtime_forever": 11198,
       "icon": "https://media.steampowered.com/steamcommunity/public/images/apps/629520/f261c8f5948de73428a1dbed573ec964fcbecb67.jpg",
       "url": "https://store.steampowered.com/app/629520/"
-    },
-    {
-      "appid": 1167630,
-      "name": "Teardown",
-      "playtime_2weeks": 40,
-      "playtime_forever": 300,
-      "icon": "https://media.steampowered.com/steamcommunity/public/images/apps/1167630/2820515b4c8ed6e78724c6a0e5903e7c2a95dce8.jpg",
-      "url": "https://store.steampowered.com/app/1167630/"
     },
     {
       "appid": 431960,
@@ -56,22 +56,22 @@
       "url": "https://store.steampowered.com/app/431960/"
     },
     {
+      "appid": 271590,
+      "name": "Grand Theft Auto V Legacy",
+      "playtime_2weeks": 10,
+      "playtime_forever": 194146,
+      "icon": "https://media.steampowered.com/steamcommunity/public/images/apps/271590/1e72f87eb927fa1485e68aefaff23c7fd7178251.jpg",
+      "url": "https://store.steampowered.com/app/271590/"
+    },
+    {
       "appid": 730,
       "name": "Counter-Strike 2",
       "playtime_2weeks": 4,
       "playtime_forever": 16586,
       "icon": "https://media.steampowered.com/steamcommunity/public/images/apps/730/8dbc71957312bbd3baea65848b545be9eae2a355.jpg",
       "url": "https://store.steampowered.com/app/730/"
-    },
-    {
-      "appid": 271590,
-      "name": "Grand Theft Auto V Legacy",
-      "playtime_2weeks": 1,
-      "playtime_forever": 194137,
-      "icon": "https://media.steampowered.com/steamcommunity/public/images/apps/271590/1e72f87eb927fa1485e68aefaff23c7fd7178251.jpg",
-      "url": "https://store.steampowered.com/app/271590/"
     }
   ],
-  "updated_at": "2026-12-25T07:22:49.693816+00:00",
+  "updated_at": "2026-12-25T14:59:33.464292+00:00",
   "error": null
 }
