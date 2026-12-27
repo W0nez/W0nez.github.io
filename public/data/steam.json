@@ -5,15 +5,23 @@
   "avatar": "https://avatars.steamstatic.com/9c37cd6a27a529c2cc91c7255fa26f1bb79d5044_full.jpg",
   "personastate": 3,
   "status": "Нет на месте",
-  "current_game": null,
+  "current_game": "Wallpaper Engine",
   "recently_played": [
     {
       "appid": 570,
       "name": "Dota 2",
-      "playtime_2weeks": 1570,
+      "playtime_2weeks": 1368,
       "playtime_forever": 69095,
       "icon": "https://media.steampowered.com/steamcommunity/public/images/apps/570/48eb825bb93787945065b460bdc109e395384ebf.jpg",
       "url": "https://store.steampowered.com/app/570/"
+    },
+    {
+      "appid": 431960,
+      "name": "Wallpaper Engine",
+      "playtime_2weeks": 108,
+      "playtime_forever": 3851,
+      "icon": "https://media.steampowered.com/steamcommunity/public/images/apps/431960/72edaed9d748c6cf7397ffb1c83f0b837b9ebd9d.jpg",
+      "url": "https://store.steampowered.com/app/431960/"
     },
     {
       "appid": 1144200,
@@ -48,14 +56,6 @@
       "url": "https://store.steampowered.com/app/629520/"
     },
     {
-      "appid": 431960,
-      "name": "Wallpaper Engine",
-      "playtime_2weeks": 18,
-      "playtime_forever": 3761,
-      "icon": "https://media.steampowered.com/steamcommunity/public/images/apps/431960/72edaed9d748c6cf7397ffb1c83f0b837b9ebd9d.jpg",
-      "url": "https://store.steampowered.com/app/431960/"
-    },
-    {
       "appid": 271590,
       "name": "Grand Theft Auto V Legacy",
       "playtime_2weeks": 10,
@@ -88,6 +88,6 @@
       "url": "https://store.steampowered.com/app/1422450/"
     }
   ],
-  "updated_at": "2026-12-27T15:19:55.667668+00:00",
+  "updated_at": "2026-12-27T19:55:58.089322+00:00",
   "error": null
 }
