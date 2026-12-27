@@ -3,15 +3,15 @@
   "profile_url": "https://steamcommunity.com/id/Wonex2249/",
   "personaname": "Вынь я перну",
   "avatar": "https://avatars.steamstatic.com/9c37cd6a27a529c2cc91c7255fa26f1bb79d5044_full.jpg",
-  "personastate": 0,
-  "status": "Не в сети",
+  "personastate": 3,
+  "status": "Нет на месте",
   "current_game": null,
   "recently_played": [
     {
       "appid": 570,
       "name": "Dota 2",
-      "playtime_2weeks": 1266,
-      "playtime_forever": 68791,
+      "playtime_2weeks": 1570,
+      "playtime_forever": 69095,
       "icon": "https://media.steampowered.com/steamcommunity/public/images/apps/570/48eb825bb93787945065b460bdc109e395384ebf.jpg",
       "url": "https://store.steampowered.com/app/570/"
     },
@@ -24,20 +24,20 @@
       "url": "https://store.steampowered.com/app/1144200/"
     },
     {
-      "appid": 284160,
-      "name": "BeamNG.drive",
-      "playtime_2weeks": 73,
-      "playtime_forever": 685,
-      "icon": "https://media.steampowered.com/steamcommunity/public/images/apps/284160/34f8997c32b2f463caf2014aab4a95109a896ecc.jpg",
-      "url": "https://store.steampowered.com/app/284160/"
-    },
-    {
       "appid": 1167630,
       "name": "Teardown",
       "playtime_2weeks": 72,
       "playtime_forever": 331,
       "icon": "https://media.steampowered.com/steamcommunity/public/images/apps/1167630/2820515b4c8ed6e78724c6a0e5903e7c2a95dce8.jpg",
       "url": "https://store.steampowered.com/app/1167630/"
+    },
+    {
+      "appid": 284160,
+      "name": "BeamNG.drive",
+      "playtime_2weeks": 70,
+      "playtime_forever": 685,
+      "icon": "https://media.steampowered.com/steamcommunity/public/images/apps/284160/34f8997c32b2f463caf2014aab4a95109a896ecc.jpg",
+      "url": "https://store.steampowered.com/app/284160/"
     },
     {
       "appid": 629520,
@@ -88,6 +88,6 @@
       "url": "https://store.steampowered.com/app/1422450/"
     }
   ],
-  "updated_at": "2026-12-26T22:26:28.762244+00:00",
+  "updated_at": "2026-12-27T15:19:55.667668+00:00",
   "error": null
 }
