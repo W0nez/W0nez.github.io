@@ -3,17 +3,33 @@
   "profile_url": "https://steamcommunity.com/id/Wonex2249/",
   "personaname": "Вынь я перну",
   "avatar": "https://avatars.steamstatic.com/9c37cd6a27a529c2cc91c7255fa26f1bb79d5044_full.jpg",
-  "personastate": 1,
-  "status": "В сети",
-  "current_game": "Dota 2",
+  "personastate": 0,
+  "status": "Не в сети",
+  "current_game": null,
   "recently_played": [
     {
       "appid": 570,
       "name": "Dota 2",
-      "playtime_2weeks": 1438,
-      "playtime_forever": 69172,
+      "playtime_2weeks": 1397,
+      "playtime_forever": 69257,
       "icon": "https://media.steampowered.com/steamcommunity/public/images/apps/570/48eb825bb93787945065b460bdc109e395384ebf.jpg",
       "url": "https://store.steampowered.com/app/570/"
+    },
+    {
+      "appid": 271590,
+      "name": "Grand Theft Auto V Legacy",
+      "playtime_2weeks": 237,
+      "playtime_forever": 194375,
+      "icon": "https://media.steampowered.com/steamcommunity/public/images/apps/271590/1e72f87eb927fa1485e68aefaff23c7fd7178251.jpg",
+      "url": "https://store.steampowered.com/app/271590/"
+    },
+    {
+      "appid": 1167630,
+      "name": "Teardown",
+      "playtime_2weeks": 171,
+      "playtime_forever": 430,
+      "icon": "https://media.steampowered.com/steamcommunity/public/images/apps/1167630/2820515b4c8ed6e78724c6a0e5903e7c2a95dce8.jpg",
+      "url": "https://store.steampowered.com/app/1167630/"
     },
     {
       "appid": 431960,
@@ -24,14 +40,6 @@
       "url": "https://store.steampowered.com/app/431960/"
     },
     {
-      "appid": 1167630,
-      "name": "Teardown",
-      "playtime_2weeks": 73,
-      "playtime_forever": 332,
-      "icon": "https://media.steampowered.com/steamcommunity/public/images/apps/1167630/2820515b4c8ed6e78724c6a0e5903e7c2a95dce8.jpg",
-      "url": "https://store.steampowered.com/app/1167630/"
-    },
-    {
       "appid": 284160,
       "name": "BeamNG.drive",
       "playtime_2weeks": 70,
@@ -40,20 +48,12 @@
       "url": "https://store.steampowered.com/app/284160/"
     },
     {
-      "appid": 1144200,
-      "name": "Ready or Not",
-      "playtime_2weeks": 56,
-      "playtime_forever": 1802,
-      "icon": "https://media.steampowered.com/steamcommunity/public/images/apps/1144200/2ff04d6677a45dd95f0add718d646185539a82d8.jpg",
-      "url": "https://store.steampowered.com/app/1144200/"
-    },
-    {
-      "appid": 271590,
-      "name": "Grand Theft Auto V Legacy",
-      "playtime_2weeks": 50,
-      "playtime_forever": 194186,
-      "icon": "https://media.steampowered.com/steamcommunity/public/images/apps/271590/1e72f87eb927fa1485e68aefaff23c7fd7178251.jpg",
-      "url": "https://store.steampowered.com/app/271590/"
+      "appid": 4465480,
+      "name": "Counter-Strike:Global Offensive",
+      "playtime_2weeks": 59,
+      "playtime_forever": 182,
+      "icon": "https://media.steampowered.com/steamcommunity/public/images/apps/4465480/c42651245856bf11a1201a4b521040ae830f2b07.jpg",
+      "url": "https://store.steampowered.com/app/4465480/"
     },
     {
       "appid": 629520,
@@ -64,30 +64,30 @@
       "url": "https://store.steampowered.com/app/629520/"
     },
     {
+      "appid": 730,
+      "name": "Counter-Strike 2",
+      "playtime_2weeks": 44,
+      "playtime_forever": 16625,
+      "icon": "https://media.steampowered.com/steamcommunity/public/images/apps/730/8dbc71957312bbd3baea65848b545be9eae2a355.jpg",
+      "url": "https://store.steampowered.com/app/730/"
+    },
+    {
+      "appid": 1144200,
+      "name": "Ready or Not",
+      "playtime_2weeks": 9,
+      "playtime_forever": 1802,
+      "icon": "https://media.steampowered.com/steamcommunity/public/images/apps/1144200/2ff04d6677a45dd95f0add718d646185539a82d8.jpg",
+      "url": "https://store.steampowered.com/app/1144200/"
+    },
+    {
       "appid": 1118200,
       "name": "People Playground",
       "playtime_2weeks": 8,
       "playtime_forever": 2116,
       "icon": "https://media.steampowered.com/steamcommunity/public/images/apps/1118200/41b6bdf6fb9feae9c966d414c2acddd77aaafa7f.jpg",
       "url": "https://store.steampowered.com/app/1118200/"
-    },
-    {
-      "appid": 730,
-      "name": "Counter-Strike 2",
-      "playtime_2weeks": 4,
-      "playtime_forever": 16586,
-      "icon": "https://media.steampowered.com/steamcommunity/public/images/apps/730/8dbc71957312bbd3baea65848b545be9eae2a355.jpg",
-      "url": "https://store.steampowered.com/app/730/"
-    },
-    {
-      "appid": 1422450,
-      "name": "Deadlock",
-      "playtime_2weeks": 2,
-      "playtime_forever": 94,
-      "icon": "https://media.steampowered.com/steamcommunity/public/images/apps/1422450/f6da1420a173324d49bcd470fa3eee781ad0fa5e.jpg",
-      "url": "https://store.steampowered.com/app/1422450/"
     }
   ],
-  "updated_at": "2026-12-28T11:29:29.799327+00:00",
+  "updated_at": "2026-12-28T21:40:14.188783+00:00",
   "error": null
 }
