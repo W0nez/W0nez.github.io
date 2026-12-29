@@ -3,9 +3,9 @@
   "profile_url": "https://steamcommunity.com/id/Wonex2249/",
   "personaname": "Вынь я перну",
   "avatar": "https://avatars.steamstatic.com/9c37cd6a27a529c2cc91c7255fa26f1bb79d5044_full.jpg",
-  "personastate": 0,
-  "status": "Не в сети",
-  "current_game": null,
+  "personastate": 1,
+  "status": "В сети",
+  "current_game": "Grand Theft Auto V Legacy",
   "recently_played": [
     {
       "appid": 570,
@@ -18,10 +18,18 @@
     {
       "appid": 271590,
       "name": "Grand Theft Auto V Legacy",
-      "playtime_2weeks": 259,
-      "playtime_forever": 194397,
+      "playtime_2weeks": 290,
+      "playtime_forever": 194428,
       "icon": "https://media.steampowered.com/steamcommunity/public/images/apps/271590/1e72f87eb927fa1485e68aefaff23c7fd7178251.jpg",
       "url": "https://store.steampowered.com/app/271590/"
+    },
+    {
+      "appid": 730,
+      "name": "Counter-Strike 2",
+      "playtime_2weeks": 180,
+      "playtime_forever": 16762,
+      "icon": "https://media.steampowered.com/steamcommunity/public/images/apps/730/8dbc71957312bbd3baea65848b545be9eae2a355.jpg",
+      "url": "https://store.steampowered.com/app/730/"
     },
     {
       "appid": 431960,
@@ -38,14 +46,6 @@
       "playtime_forever": 430,
       "icon": "https://media.steampowered.com/steamcommunity/public/images/apps/1167630/2820515b4c8ed6e78724c6a0e5903e7c2a95dce8.jpg",
       "url": "https://store.steampowered.com/app/1167630/"
-    },
-    {
-      "appid": 730,
-      "name": "Counter-Strike 2",
-      "playtime_2weeks": 81,
-      "playtime_forever": 16663,
-      "icon": "https://media.steampowered.com/steamcommunity/public/images/apps/730/8dbc71957312bbd3baea65848b545be9eae2a355.jpg",
-      "url": "https://store.steampowered.com/app/730/"
     },
     {
       "appid": 4465480,
@@ -66,7 +66,7 @@
     {
       "appid": 284160,
       "name": "BeamNG.drive",
-      "playtime_2weeks": 42,
+      "playtime_2weeks": 27,
       "playtime_forever": 685,
       "icon": "https://media.steampowered.com/steamcommunity/public/images/apps/284160/34f8997c32b2f463caf2014aab4a95109a896ecc.jpg",
       "url": "https://store.steampowered.com/app/284160/"
@@ -88,6 +88,6 @@
       "url": "https://store.steampowered.com/app/1422450/"
     }
   ],
-  "updated_at": "2026-12-29T12:30:26.329774+00:00",
+  "updated_at": "2026-12-29T20:28:56.571034+00:00",
   "error": null
 }
