@@ -3,15 +3,15 @@
   "profile_url": "https://steamcommunity.com/id/Wonex2249/",
   "personaname": "Вынь я перну",
   "avatar": "https://avatars.steamstatic.com/9c37cd6a27a529c2cc91c7255fa26f1bb79d5044_full.jpg",
-  "personastate": 1,
-  "status": "В сети",
-  "current_game": "Counter-Strike 2",
+  "personastate": 0,
+  "status": "Не в сети",
+  "current_game": null,
   "recently_played": [
     {
       "appid": 570,
       "name": "Dota 2",
-      "playtime_2weeks": 2000,
-      "playtime_forever": 69860,
+      "playtime_2weeks": 2132,
+      "playtime_forever": 69992,
       "icon": "https://media.steampowered.com/steamcommunity/public/images/apps/570/48eb825bb93787945065b460bdc109e395384ebf.jpg",
       "url": "https://store.steampowered.com/app/570/"
     },
@@ -26,8 +26,8 @@
     {
       "appid": 730,
       "name": "Counter-Strike 2",
-      "playtime_2weeks": 257,
-      "playtime_forever": 16838,
+      "playtime_2weeks": 263,
+      "playtime_forever": 16850,
       "icon": "https://media.steampowered.com/steamcommunity/public/images/apps/730/8dbc71957312bbd3baea65848b545be9eae2a355.jpg",
       "url": "https://store.steampowered.com/app/730/"
     },
@@ -38,6 +38,14 @@
       "playtime_forever": 3904,
       "icon": "https://media.steampowered.com/steamcommunity/public/images/apps/431960/72edaed9d748c6cf7397ffb1c83f0b837b9ebd9d.jpg",
       "url": "https://store.steampowered.com/app/431960/"
+    },
+    {
+      "appid": 629520,
+      "name": "Soundpad",
+      "playtime_2weeks": 133,
+      "playtime_forever": 11286,
+      "icon": "https://media.steampowered.com/steamcommunity/public/images/apps/629520/f261c8f5948de73428a1dbed573ec964fcbecb67.jpg",
+      "url": "https://store.steampowered.com/app/629520/"
     },
     {
       "appid": 1167630,
@@ -56,22 +64,6 @@
       "url": "https://store.steampowered.com/app/4465480/"
     },
     {
-      "appid": 629520,
-      "name": "Soundpad",
-      "playtime_2weeks": 47,
-      "playtime_forever": 11199,
-      "icon": "https://media.steampowered.com/steamcommunity/public/images/apps/629520/f261c8f5948de73428a1dbed573ec964fcbecb67.jpg",
-      "url": "https://store.steampowered.com/app/629520/"
-    },
-    {
-      "appid": 284160,
-      "name": "BeamNG.drive",
-      "playtime_2weeks": 27,
-      "playtime_forever": 685,
-      "icon": "https://media.steampowered.com/steamcommunity/public/images/apps/284160/34f8997c32b2f463caf2014aab4a95109a896ecc.jpg",
-      "url": "https://store.steampowered.com/app/284160/"
-    },
-    {
       "appid": 1118200,
       "name": "People Playground",
       "playtime_2weeks": 8,
@@ -86,8 +78,16 @@
       "playtime_forever": 94,
       "icon": "https://media.steampowered.com/steamcommunity/public/images/apps/1422450/f6da1420a173324d49bcd470fa3eee781ad0fa5e.jpg",
       "url": "https://store.steampowered.com/app/1422450/"
+    },
+    {
+      "appid": 284160,
+      "name": "BeamNG.drive",
+      "playtime_2weeks": 1,
+      "playtime_forever": 685,
+      "icon": "https://media.steampowered.com/steamcommunity/public/images/apps/284160/34f8997c32b2f463caf2014aab4a95109a896ecc.jpg",
+      "url": "https://store.steampowered.com/app/284160/"
     }
   ],
-  "updated_at": "2026-12-30T16:27:19.973263+00:00",
+  "updated_at": "2026-12-30T22:20:17.551672+00:00",
   "error": null
 }
