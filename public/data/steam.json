@@ -3,9 +3,9 @@
   "profile_url": "https://steamcommunity.com/id/Wonex2249/",
   "personaname": "Вынь я перну",
   "avatar": "https://avatars.steamstatic.com/9c37cd6a27a529c2cc91c7255fa26f1bb79d5044_full.jpg",
-  "personastate": 1,
-  "status": "В сети",
-  "current_game": "Grand Theft Auto V Legacy",
+  "personastate": 0,
+  "status": "Не в сети",
+  "current_game": null,
   "recently_played": [
     {
       "appid": 570,
@@ -18,8 +18,8 @@
     {
       "appid": 271590,
       "name": "Grand Theft Auto V Legacy",
-      "playtime_2weeks": 290,
-      "playtime_forever": 194428,
+      "playtime_2weeks": 344,
+      "playtime_forever": 194482,
       "icon": "https://media.steampowered.com/steamcommunity/public/images/apps/271590/1e72f87eb927fa1485e68aefaff23c7fd7178251.jpg",
       "url": "https://store.steampowered.com/app/271590/"
     },
@@ -88,6 +88,6 @@
       "url": "https://store.steampowered.com/app/1422450/"
     }
   ],
-  "updated_at": "2026-12-29T20:28:56.571034+00:00",
+  "updated_at": "2026-12-30T01:29:54.061708+00:00",
   "error": null
 }
