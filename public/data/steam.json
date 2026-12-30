@@ -3,31 +3,31 @@
   "profile_url": "https://steamcommunity.com/id/Wonex2249/",
   "personaname": "Вынь я перну",
   "avatar": "https://avatars.steamstatic.com/9c37cd6a27a529c2cc91c7255fa26f1bb79d5044_full.jpg",
-  "personastate": 3,
-  "status": "Нет на месте",
-  "current_game": "Dota 2",
+  "personastate": 1,
+  "status": "В сети",
+  "current_game": "Counter-Strike 2",
   "recently_played": [
     {
       "appid": 570,
       "name": "Dota 2",
-      "playtime_2weeks": 1621,
-      "playtime_forever": 69482,
+      "playtime_2weeks": 2000,
+      "playtime_forever": 69860,
       "icon": "https://media.steampowered.com/steamcommunity/public/images/apps/570/48eb825bb93787945065b460bdc109e395384ebf.jpg",
       "url": "https://store.steampowered.com/app/570/"
     },
     {
       "appid": 271590,
       "name": "Grand Theft Auto V Legacy",
-      "playtime_2weeks": 344,
-      "playtime_forever": 194482,
+      "playtime_2weeks": 382,
+      "playtime_forever": 194520,
       "icon": "https://media.steampowered.com/steamcommunity/public/images/apps/271590/1e72f87eb927fa1485e68aefaff23c7fd7178251.jpg",
       "url": "https://store.steampowered.com/app/271590/"
     },
     {
       "appid": 730,
       "name": "Counter-Strike 2",
-      "playtime_2weeks": 197,
-      "playtime_forever": 16778,
+      "playtime_2weeks": 257,
+      "playtime_forever": 16838,
       "icon": "https://media.steampowered.com/steamcommunity/public/images/apps/730/8dbc71957312bbd3baea65848b545be9eae2a355.jpg",
       "url": "https://store.steampowered.com/app/730/"
     },
@@ -88,6 +88,6 @@
       "url": "https://store.steampowered.com/app/1422450/"
     }
   ],
-  "updated_at": "2026-12-30T08:29:03.944627+00:00",
+  "updated_at": "2026-12-30T16:27:19.973263+00:00",
   "error": null
 }
