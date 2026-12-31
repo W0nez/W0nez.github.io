@@ -3,15 +3,15 @@
   "profile_url": "https://steamcommunity.com/id/Wonex2249/",
   "personaname": "Вынь я перну",
   "avatar": "https://avatars.steamstatic.com/9c37cd6a27a529c2cc91c7255fa26f1bb79d5044_full.jpg",
-  "personastate": 3,
-  "status": "Нет на месте",
+  "personastate": 1,
+  "status": "В сети",
   "current_game": "Dota 2",
   "recently_played": [
     {
       "appid": 570,
       "name": "Dota 2",
-      "playtime_2weeks": 2222,
-      "playtime_forever": 70082,
+      "playtime_2weeks": 2652,
+      "playtime_forever": 70513,
       "icon": "https://media.steampowered.com/steamcommunity/public/images/apps/570/48eb825bb93787945065b460bdc109e395384ebf.jpg",
       "url": "https://store.steampowered.com/app/570/"
     },
@@ -34,7 +34,7 @@
     {
       "appid": 431960,
       "name": "Wallpaper Engine",
-      "playtime_2weeks": 160,
+      "playtime_2weeks": 142,
       "playtime_forever": 3904,
       "icon": "https://media.steampowered.com/steamcommunity/public/images/apps/431960/72edaed9d748c6cf7397ffb1c83f0b837b9ebd9d.jpg",
       "url": "https://store.steampowered.com/app/431960/"
@@ -64,6 +64,14 @@
       "url": "https://store.steampowered.com/app/4465480/"
     },
     {
+      "appid": 365670,
+      "name": "Blender",
+      "playtime_2weeks": 30,
+      "playtime_forever": 34,
+      "icon": "https://media.steampowered.com/steamcommunity/public/images/apps/365670/48733cd333eea6e40711a1b9c6dde32ffe363ced.jpg",
+      "url": "https://store.steampowered.com/app/365670/"
+    },
+    {
       "appid": 1118200,
       "name": "People Playground",
       "playtime_2weeks": 8,
@@ -78,16 +86,8 @@
       "playtime_forever": 94,
       "icon": "https://media.steampowered.com/steamcommunity/public/images/apps/1422450/f6da1420a173324d49bcd470fa3eee781ad0fa5e.jpg",
       "url": "https://store.steampowered.com/app/1422450/"
-    },
-    {
-      "appid": 284160,
-      "name": "BeamNG.drive",
-      "playtime_2weeks": 1,
-      "playtime_forever": 685,
-      "icon": "https://media.steampowered.com/steamcommunity/public/images/apps/284160/34f8997c32b2f463caf2014aab4a95109a896ecc.jpg",
-      "url": "https://store.steampowered.com/app/284160/"
     }
   ],
-  "updated_at": "2026-12-31T10:09:27.084840+00:00",
+  "updated_at": "2026-12-31T17:53:51.104137+00:00",
   "error": null
 }
