@@ -3,15 +3,15 @@
   "profile_url": "https://steamcommunity.com/id/Wonex2249/",
   "personaname": "Вынь я перну",
   "avatar": "https://avatars.steamstatic.com/9c37cd6a27a529c2cc91c7255fa26f1bb79d5044_full.jpg",
-  "personastate": 0,
-  "status": "Не в сети",
-  "current_game": null,
+  "personastate": 1,
+  "status": "В сети",
+  "current_game": "Drive Beyond Horizons",
   "recently_played": [
     {
       "appid": 570,
       "name": "Dota 2",
-      "playtime_2weeks": 3143,
-      "playtime_forever": 71054,
+      "playtime_2weeks": 3322,
+      "playtime_forever": 71233,
       "icon": "https://media.steampowered.com/steamcommunity/public/images/apps/570/48eb825bb93787945065b460bdc109e395384ebf.jpg",
       "url": "https://store.steampowered.com/app/570/"
     },
@@ -56,6 +56,14 @@
       "url": "https://store.steampowered.com/app/1167630/"
     },
     {
+      "appid": 2625420,
+      "name": "Drive Beyond Horizons",
+      "playtime_2weeks": 128,
+      "playtime_forever": 128,
+      "icon": "https://media.steampowered.com/steamcommunity/public/images/apps/2625420/bfac1c95aea4dab62c5be349efe3210260ab4058.jpg",
+      "url": "https://store.steampowered.com/app/2625420/"
+    },
+    {
       "appid": 4465480,
       "name": "Counter-Strike:Global Offensive",
       "playtime_2weeks": 59,
@@ -78,16 +86,8 @@
       "playtime_forever": 2116,
       "icon": "https://media.steampowered.com/steamcommunity/public/images/apps/1118200/41b6bdf6fb9feae9c966d414c2acddd77aaafa7f.jpg",
       "url": "https://store.steampowered.com/app/1118200/"
-    },
-    {
-      "appid": 1422450,
-      "name": "Deadlock",
-      "playtime_2weeks": 2,
-      "playtime_forever": 94,
-      "icon": "https://media.steampowered.com/steamcommunity/public/images/apps/1422450/f6da1420a173324d49bcd470fa3eee781ad0fa5e.jpg",
-      "url": "https://store.steampowered.com/app/1422450/"
     }
   ],
-  "updated_at": "2027-01-01T12:08:41.608667+00:00",
+  "updated_at": "2027-01-01T19:50:33.901637+00:00",
   "error": null
 }
