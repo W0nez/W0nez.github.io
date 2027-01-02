@@ -3,9 +3,9 @@
   "profile_url": "https://steamcommunity.com/id/Wonex2249/",
   "personaname": "Вынь я перну",
   "avatar": "https://avatars.steamstatic.com/9c37cd6a27a529c2cc91c7255fa26f1bb79d5044_full.jpg",
-  "personastate": 1,
-  "status": "В сети",
-  "current_game": "Drive Beyond Horizons",
+  "personastate": 0,
+  "status": "Не в сети",
+  "current_game": null,
   "recently_played": [
     {
       "appid": 570,
@@ -22,6 +22,14 @@
       "playtime_forever": 194520,
       "icon": "https://media.steampowered.com/steamcommunity/public/images/apps/271590/1e72f87eb927fa1485e68aefaff23c7fd7178251.jpg",
       "url": "https://store.steampowered.com/app/271590/"
+    },
+    {
+      "appid": 2625420,
+      "name": "Drive Beyond Horizons",
+      "playtime_2weeks": 270,
+      "playtime_forever": 270,
+      "icon": "https://media.steampowered.com/steamcommunity/public/images/apps/2625420/bfac1c95aea4dab62c5be349efe3210260ab4058.jpg",
+      "url": "https://store.steampowered.com/app/2625420/"
     },
     {
       "appid": 730,
@@ -56,14 +64,6 @@
       "url": "https://store.steampowered.com/app/1167630/"
     },
     {
-      "appid": 2625420,
-      "name": "Drive Beyond Horizons",
-      "playtime_2weeks": 128,
-      "playtime_forever": 128,
-      "icon": "https://media.steampowered.com/steamcommunity/public/images/apps/2625420/bfac1c95aea4dab62c5be349efe3210260ab4058.jpg",
-      "url": "https://store.steampowered.com/app/2625420/"
-    },
-    {
       "appid": 4465480,
       "name": "Counter-Strike:Global Offensive",
       "playtime_2weeks": 59,
@@ -88,6 +88,6 @@
       "url": "https://store.steampowered.com/app/1118200/"
     }
   ],
-  "updated_at": "2027-01-01T19:50:33.901637+00:00",
+  "updated_at": "2027-01-02T01:03:30.912823+00:00",
   "error": null
 }
