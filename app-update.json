@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "language": "ru-RU",
+  "versionName": "2.1.00",
+  "versionCode": 20100,
+  "notificationMajor": 2,
+  "releasePage": "https://github.com/W0nez/Weight-tracking-for-the-gym/releases",
+  "history": [
+    {
+      "versionName": "2.1.00",
+      "versionCode": 20100,
+      "added": [],
+      "fixed": [],
+      "removed": []
+    }
+  ]
+}
